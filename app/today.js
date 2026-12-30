@@ -22,5 +22,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 const back1=window.appBack;window.appBack=()=>{if($('#sheet').hidden){if(S.tab==='today'){S.tab='home';draw();return true}if(S.tab!=='home'&&TF&&!RB&&!MB&&!(S.tab==='month'&&MYL)&&!FE){tdOpen();return true}}return back1()};
 // At a new hour or day the page renews itself.
 const tdLook=()=>{newDay();if(S.tab==='today'&&!document.hidden&&$('#sheet').hidden&&TKEY!==today+' '+tdHour())draw(true)};setInterval(tdLook,60000);document.addEventListener('visibilitychange',tdLook);
-const draw3=draw;draw=k=>{draw3(k);const m=$('#main');m.classList.toggle('pan',!m.querySelector('.tc')&&(!!m.querySelector(':scope>.p,:scope>.mgrid,:scope>.life,:scope>.fld,:scope>.item')||!m.querySelector('.big,.duo,.day,.ktd,.fvr')))};
+const draw3=draw;draw=k=>{draw3(k);const m=$('#main');m.classList.toggle('pan',!m.querySelector('.tc'))};
 S.tab='home';draw();

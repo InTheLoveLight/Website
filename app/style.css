@@ -149,16 +149,11 @@ body.en-only .tc .gr+.en{color:inherit;font-weight:inherit;font-size:1em}
 .tmn{padding:10px 8px}.tmn .mgrid{margin:8px 0 6px}.tmn .nav{margin:0}.tmn .nav h1{margin:0}
 @media(min-width:900px){.tdp{columns:2;column-gap:18px}.tdp .tc{break-inside:avoid}}
 
-/* This edition: the yellow box with the red and gold border on every page */
+/* This edition: every page is one yellow page with the red and gold border; the boxes on it stay as in the app */
 :root{--box:linear-gradient(var(--vl),var(--vl)),linear-gradient(var(--gd1),var(--gd2))}
-#main .big,#main .duo,#main .day,#main .ktd,#main .fvr,#main .tdy,#main .hbi,#main .fast,#main .other,#main .fcn,#main.pan{border:4px solid var(--gdb);border-radius:18px;background:var(--box);box-shadow:inset 0 0 0 4px var(--gd2)}
-#main .big,#main .fvr,#main .tdy,#main .hbi,#main .fast,#main .other{padding:16px 18px}
-#main .day,#main .ktd,#main .fcn{padding:10px 20px 14px}#main .day .item{border-top-color:#8f1b2833}
-#main .duo{padding:20px 18px}
-/* pages of text and lists: the whole page is one box, and the boxes inside it are plain */
-#main.pan{width:calc(100% - 12px);margin:8px auto;padding:22px 18px 26px}
-#main.pan .big,#main.pan .tdy,#main.pan .hbi,#main.pan .fast,#main.pan .other,#main.pan .fcn,#main.pan .ktd,#main.pan .day{border:1.5px solid var(--gd2);border-radius:14px;background:var(--card);box-shadow:none}
-#main.pan h2,#main.pan .item,#main.pan .life{border-top-color:#8f1b2833}
-#main.pan .mgrid{margin-left:-6px;margin-right:-6px}#main .fvb button,#main .ks button{background:var(--card)}
+#main.pan{width:calc(100% - 12px);margin:8px auto;padding:22px 18px 26px;border:4px solid var(--gdb);border-radius:18px;background:var(--box);box-shadow:inset 0 0 0 4px var(--gd2)}
+#main.pan h2,#main.pan .item,#main.pan .life{border-top-color:#8f1b2833}#main.pan .day h2,#main.pan .ktd h2,#main.pan .fcn h2{border-top:0}
+#main.pan .mgrid{margin-left:-6px;margin-right:-6px}
+#main.pan .back,#main.pan .hwl,#main.pan .hwn button,#main.pan .fav,#main.pan .hbi{background:var(--card)}
 #sheet{border:4px solid var(--gdb);border-bottom:0;border-radius:18px 18px 0 0;background:var(--box);box-shadow:inset 0 4px 0 var(--gd2)}
-:root[data-theme=dark] #main.pan h2,:root[data-theme=dark] #main.pan .item,:root[data-theme=dark] #main.pan .life,:root[data-theme=dark] #main .day .item{border-top-color:#b8862b55}
+:root[data-theme=dark] #main.pan h2,:root[data-theme=dark] #main.pan .item,:root[data-theme=dark] #main.pan .life{border-top-color:#b8862b55}
