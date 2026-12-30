@@ -133,6 +133,8 @@ h1{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .fld{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;margin:6px 0;padding:7px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:left;font:max(17px,.85em)/1.3 system-ui,Roboto,sans-serif}.fld>b{flex:none;min-width:1.7em;padding:5px 0;border-radius:9px;background:var(--fq);text-align:center;font-size:1.25em}.fld>span{flex:1;min-width:0}.fld .gr,.fld .en{display:block}.fld .gr+.en{margin-top:4px;color:var(--soft)}.fld small{color:var(--soft);font-size:.86em}.fld .od{display:inline-block}.fld .fr{display:block}body:not(.gr-only):not(.en-only) .flt .gr::after,body:not(.gr-only):not(.en-only) .flc .gr::after{content:" ·"}.fld.now{outline:3px solid var(--ink);outline-offset:-2px}body.en-only .fld .en{color:inherit;margin:0;font-weight:400}
 @media(min-width:700px){.flj{grid-template-columns:repeat(6,minmax(0,1fr))}}
 
+h1.nm{text-align:center;font-size:1.4em;margin:6px 0 18px;hyphens:manual;-webkit-hyphens:manual}.appname small{display:block;font-weight:400;color:var(--soft)}
+
 /* web version: the edges of the iPhone screen */
 #top{padding-top:calc(4px + env(safe-area-inset-top))}#top[hidden]~main{padding-top:calc(18px + env(safe-area-inset-top))}#bar{padding-bottom:env(safe-area-inset-bottom)}body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}#sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
