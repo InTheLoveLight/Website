@@ -1,0 +1,7 @@
+// Works only when the reader has chosen to keep the app on the device.
+const V="cc-d83a1cbead1c",F=["./", "astro.js", "church.js", "feasts.js", "fonts/Assistant-LICENSE.txt", "fonts/FrankRuhlLibre-LICENSE.txt", "fonts/assistant-hebrew-400-normal.woff2", "fonts/assistant-hebrew-600-normal.woff2", "fonts/assistant-hebrew-700-normal.woff2", "fonts/assistant-latin-400-normal.woff2", "fonts/assistant-latin-600-normal.woff2", "fonts/assistant-latin-700-normal.woff2", "fonts/frank-ruhl-libre-hebrew-700-normal.woff2", "fonts/frank-ruhl-libre-latin-700-normal.woff2", "fullmoon.js", "holidays.js", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "months.js", "moon.jpg", "saints.js", "sundays.js", "web.css", "web.js"];
+const all=c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})));
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(all)));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('cc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('message',e=>{if(e.data==='use')self.skipWaiting();if(e.data==='fill')e.waitUntil(caches.open(V).then(async c=>{if((await c.keys()).length<F.length)await all(c)}).then(()=>e.ports[0].postMessage(1),()=>e.ports[0].postMessage(0)))});
+addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(registration.scope))return;e.respondWith(caches.open(V).then(c=>c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true})).then(r=>r||fetch(e.request)))});

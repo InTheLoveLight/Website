@@ -1,0 +1,10 @@
+/* the menu of the website, above the app; not when the app is opened from its icon on the Home Screen */
+@font-face{font-family:SiteC;font-weight:600;font-display:swap;src:url(../fonts/cinzel-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:SiteG;font-display:swap;src:url(../fonts/gentium-book-plus-latin-400-normal.woff2) format('woff2')}
+#site{display:flex;align-items:center;justify-content:center;gap:0 clamp(12px,4vw,30px);padding:calc(4px + var(--st)) 12px 4px;background:var(--bg);font:17px/1.3 SiteG,Georgia,serif}
+#site a{display:flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent}#site a:is(:hover,[aria-current]){border-color:var(--rub);color:var(--rub)}
+#site a.h{gap:10px;border:0;color:var(--ink)}#site a.h img{border-radius:50%;background:#fff}#site b{display:none;font:600 20px SiteC,Georgia,serif}
+@media(min-width:600px){#site{justify-content:flex-start;padding-inline:24px}#site b{display:block}#site a.h{margin-right:auto}}
+@media(display-mode:standalone),(display-mode:fullscreen){#site{display:none}}
+#keep{max-width:640px;margin:28px 0 32px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}#keep p{margin:0 0 10px}#keep p:last-child{margin:10px 0 0}#keep button{width:100%}
+#upd{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--sb));z-index:9;max-width:420px;margin:auto}

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Calendar Converter</title>
+<meta name="robots" content="noindex, noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="copyright" content="© 2027 Condor"><meta name="description" content="Any date from 4000 B.C. to A.D. 3000 in the Hebrew, Julian and Gregorian calendars, with holidays, fasts, saints and the Moon.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Calendar"><meta name="theme-color" content="#12303f"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="web.css?v=6474f175">
+<script>/* KEPT: the reader chose to keep the app on the device; without that, settings last only until the page is closed */var KEPT=(()=>{try{return localStorage.getItem('cclt-keep')==='1'}catch(e){return false}})();const STO=()=>KEPT?localStorage:sessionStorage;</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:"Assistant";font-weight:400;src:url(fonts/assistant-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Assistant";font-weight:400;src:url(fonts/assistant-hebrew-400-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-weight:600;src:url(fonts/assistant-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Assistant";font-weight:600;src:url(fonts/assistant-hebrew-600-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-weight:700;src:url(fonts/assistant-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Assistant";font-weight:700;src:url(fonts/assistant-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Frank Ruhl Libre";font-weight:700;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);color-scheme:light dark;--bg:light-dark(#fff,#0c1c24);--ink:light-dark(#10262f,#eaf1f2);--mute:light-dark(#50666f,#a5bac1);--line:light-dark(#d5dfe2,#274049);--soft:light-dark(#fdeee4,#1a323c);--acc:light-dark(#b8401c,#ff9d73);--btn:#b8401c;--red:light-dark(#c8102e,#ff8080);--c1:light-dark(#cde5ea,#1f4d5b);--rub:light-dark(#a01f2d,#ee8a8f);--redbg:light-dark(#f8ebec,#2c1a1c);--fq:light-dark(#e4d8f1,#38294a);--fql:light-dark(#b79fd2,#6d5391);--fn:light-dark(#5b3a78,#cbaee6);--fo:light-dark(#7a6a10,#d8c76a);--ff:light-dark(#1d5a86,#93c4e8);--fd:light-dark(#a35a12,#eab27a);--hb:light-dark(#0f6b62,#7fd0c4);--c3:light-dark(#f3c9d3,#6b2f42);--c2:light-dark(#12303f,#eaf1f2)}
+/* older browsers without light-dark() */
+@supports not (color:light-dark(#000,#fff)){:root{--bg:#fff;--ink:#10262f;--mute:#50666f;--line:#d5dfe2;--soft:#fdeee4;--acc:#b8401c;--red:#c8102e;--rub:#a01f2d;--redbg:#f8ebec;--fq:#e4d8f1;--fql:#b79fd2;--fn:#5b3a78;--fo:#7a6a10;--ff:#1d5a86;--fd:#a35a12;--hb:#0f6b62;--c1:#cde5ea;--c3:#f3c9d3;--c2:#12303f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1c24;--ink:#eaf1f2;--mute:#a5bac1;--line:#274049;--soft:#1a323c;--acc:#ff9d73;--red:#ff8080;--rub:#ee8a8f;--redbg:#2c1a1c;--fq:#38294a;--fql:#6d5391;--fn:#cbaee6;--fo:#d8c76a;--ff:#93c4e8;--fd:#eab27a;--hb:#7fd0c4;--c1:#1f4d5b;--c3:#6b2f42;--c2:#eaf1f2}}}
+
+.red{color:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:26px}button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:8px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);padding:6px 14px;font-weight:600}
+button:disabled{opacity:.4}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{width:100%;border:1px solid var(--mute);background:var(--bg);padding:8px 10px}
+.main{background:var(--btn);border-color:var(--btn);color:#fff}
+.in{max-width:1080px;margin:auto;padding:0 max(16px,var(--sr)) 0 max(16px,var(--sl))}main{padding-bottom:var(--sb)}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{padding-top:var(--st);position:sticky;top:0;z-index:5;background:#12303f;color:#fff}nav .in{display:flex;gap:4px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#dbe7ea;flex:1;max-width:160px;padding:10px 6px}
+nav button[aria-current=page]{color:#fff;border-color:#ffb38f}
+</style>
+<div id="site" role="navigation" aria-label="Website"><a class="h" href="../index.html"><img src="../img/condor.svg" width="36" height="36" alt="Condor"><b>Condor</b></a><a href="../books.html">Books</a><a href="../apps.html" aria-current="true">Apps</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></div>
+<nav aria-label="Screens"><div class="in"><button id="t-day" aria-current="page">Calendar</button><button id="t-find">Search</button><button id="t-hol">Holidays</button><button id="t-notes">About</button></div></nav>
+<main id="v-day">
+<style>
+.sky{margin-top:-1px;background:linear-gradient(#12303f,#2f5f6e 58%,#c98a72 92%,#f0b28a);color:#fff;position:relative;overflow:hidden}
+.sky .in{position:relative;padding-top:16px;padding-bottom:84px}
+.hill{position:absolute;inset:auto 0 0;width:100%;height:64px;display:block}
+#q{background:#fff;color:#10262f;border:0}#quick{display:flex;gap:8px;max-width:640px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:22px}
+.now h1{font-size:clamp(38px,11vw,64px)}.now p{margin:6px 0 0;font-size:18px}
+#moon{width:clamp(104px,30vw,190px);aspect-ratio:1;flex:none;display:block}
+.pick{display:flex;max-width:640px;margin-top:12px}.pick button span{display:block;white-space:nowrap}.pick button{flex:1 1 0;padding:6px 2px;font-size:clamp(14px,4vw,17px);line-height:1.2;background:#12303f99;color:#fff;border-color:#ffffff90;border-radius:0}.pick button+button{border-left:0}.pick button:first-child{border-radius:8px 0 0 8px}.pick button:last-child{border-radius:0 8px 8px 0}.pick button[aria-pressed=true]{background:#fff;color:#10262f}
+#cn{margin:12px 0 0;max-width:640px;background:#fff;color:#c8102e;font-weight:600;padding:8px 12px;border-radius:8px}#lb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;max-width:640px}#lb label{color:#fff;font-size:17px}#loc{flex:1;min-width:170px;background:#fff;color:#10262f;border:0;color-scheme:light}#gp{flex:1 0 100%;background:#12303fcc;border-radius:8px;padding:10px 12px}#gs{margin:0 0 8px}.gb{display:flex;flex-wrap:wrap;gap:8px}.gb button{background:#2f5f6e;color:#fff;border-color:#ffffff70}#gf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#gf[hidden]{display:none}#gf input{background:#fff;color:#10262f;border:0}#gf .main{grid-column:1/-1}#err{margin:8px 0 0;font-weight:600}
+.step{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.step button{background:#12303fcc;border-color:#ffffff70;color:#fff}.step button[aria-pressed=true]{background:#fff;color:#10262f}
+</style>
+<section class="sky"><div class="in">
+<form id="quick"><input id="q" aria-label="Quick search" placeholder="14 Nisan AD 33, or 1446 BC" autocomplete="off"><button class="main">Find</button></form><p id="err" role="alert" hidden></p>
+<div class="pick" id="pick" role="group" aria-label="Calendar to show"><button data-c="g">Gregorian</button><button data-c="x">Hebrew <span>(Hillel II)</span></button><button data-c="j">Julian</button></div>
+<div id="lb"><label for="loc">Moon times for</label><select id="loc"><option value="jer">Jerusalem</option><option value="ath">Athens, Greece</option><option value="nyc">New York City</option><option value="lon">London, England</option><option value="gps">My location (GPS)</option></select><div id="gp" hidden><p id="gs" role="status"></p><div class="gb"><button type="button" id="gu">Find me again</button><button type="button" id="gt" aria-expanded="false" aria-controls="gf">Type it instead</button></div><form id="gf" hidden><label>Latitude<input id="glat" autocomplete="off" placeholder="37.9 N"></label><label>Longitude<input id="glon" autocomplete="off" placeholder="23.7 E"></label><button class="main">Use this place</button></form></div></div>
+<p id="cn" role="status" hidden></p>
+<div class="now"><div aria-live="polite"><h1 id="title"></h1><p id="sub"></p><p id="cnt"></p><p id="tn" hidden></p><button id="nh" hidden></button></div><canvas id="moon" width="400" height="400" role="img" aria-label="The Moon on this day"></canvas></div>
+<div class="step"><button id="d-">Previous day</button><button id="d+">Next day</button><button id="today">Today</button><button id="mm-o">Moon month</button></div>
+</div><svg class="hill" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40Q120 8 260 30T520 22T780 34T1000 14V64H0Z" fill="#7d4a42"/><path d="M0 54Q180 30 380 48T740 44T1000 38V64H0Z" fill="#12303f"/></svg></section>
+<style>
+.cols{display:grid;gap:32px;padding-block:26px 48px}@media(min-width:820px){.cols{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+dl{margin:0}dl div{padding:11px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:15px}dd{margin:0;font-size:20px;font-weight:600;line-height:1.3}dd small{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mh h2{text-align:center}.mh button{width:48px;padding:0;font-size:24px}
+#note{margin:0 0 12px;background:var(--soft);padding:10px 12px;border-radius:8px}#mr{color:var(--mute);margin:4px 0 12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.grid b{font-size:14px;color:var(--mute);font-weight:600}
+.grid button{padding:5px 0;min-height:56px;line-height:1.1;border-color:transparent;background:var(--soft)}.grid button span{display:block;font:700 21px "Frank Ruhl Libre",Georgia,serif}.grid button small{font-size:13px;font-weight:400;white-space:nowrap}
+.grid .t{border:2px solid var(--acc)}.grid button[aria-pressed=true]{background:var(--btn);color:#fff}
+.grid .f{background:var(--c1)}#fl button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px}#fl button span{font-weight:400;color:var(--mute);text-align:end}#fl h3{font-size:17px;margin:16px 0 2px}#fl i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c1);border:1px solid var(--mute);margin-right:8px;vertical-align:-2px}#g button{position:relative}#g u,#fl u{border-radius:50%;border:1.5px solid var(--c2);text-decoration:none}#g u{position:absolute;top:4px;right:4px;width:12px;height:12px}#fl u{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px}u.n{background:#12303f}u.o{background:#fff7dc}.yr{display:flex;gap:8px;margin-top:12px}.yr button{flex:1}
+.grid .q{background:var(--c3)}.grid em{display:block;font:600 clamp(10px,2.85vw,12.5px)/1.1 Assistant,system-ui,sans-serif;letter-spacing:-.2px;margin-top:3px}#fl i.q{background:var(--c3)}.fk{color:var(--mute);margin:2px 0}.fk .q{margin-left:12px}.fk span{display:block}#nh{margin-top:10px;background:#12303fcc;border-color:#ffffff70;color:#fff;text-align:start;line-height:1.25}
+#wp{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}#wp h3{font-size:17px;margin:0}#wp p{margin:2px 0 10px;color:var(--mute)}
+</style>
+<div class="in cols"><section aria-label="Month"><div class="mh"><button id="m-" aria-label="Previous month">‹</button><h2 id="mt"></h2><button id="m+" aria-label="Next month">›</button></div><p id="mr"></p><p id="note" hidden></p><div class="grid" id="g"></div><div id="fl"></div><div class="yr"><button id="y-">Year before</button><button id="y+">Year after</button></div></section>
+<section aria-label="This day in every calendar"><dl id="f"></dl></section></div>
+</main>
+<main id="v-moon" hidden>
+<style>
+#v-moon{background:#0b1620;color:#fff;min-height:calc(100vh - 50px)}#v-moon .in{padding-block:16px 40px;max-width:760px}
+#v-moon button{background:#16303f;color:#fff;border-color:#ffffff50}#v-moon .mt{display:flex;gap:8px;flex-wrap:wrap}#v-moon .mh{margin-top:16px}#v-moon .mh h2{font-size:27px}
+#mm-p{color:#c3d3da;margin:6px 0 14px;text-align:center}
+#mm-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}#mm-g b{font-size:14px;color:#c3d3da;font-weight:600;padding-bottom:4px}
+#v-moon #mm-g button{border:1.5px solid transparent;background:none;padding:4px 0 5px;min-height:92px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1;font-weight:600;font-size:16px}
+#mm-g canvas{width:min(100%,64px);aspect-ratio:1;display:block}#mm-g i{font-style:normal;font-size:14px;font-weight:400;color:#dfe9ed}#mm-g em{font-style:normal;font-size:12px;font-weight:700;color:#ffd08a;line-height:1.15}#mm-g em small{display:block;font-size:12px;font-weight:400}
+#v-moon #mm-g button.now{border-color:#ffb38f;background:#ffb38f22;margin:0}#v-moon #mm-g button.ph{background:#ffffff14}#v-moon button:disabled{opacity:.35}
+</style>
+<div class="in"><div class="mt"><button id="mm-b">‹ Calendar</button><button id="mm-t">This month</button></div>
+<div class="mh"><button id="mm-" aria-label="Month before">‹</button><h2 id="mm-h" aria-live="polite"></h2><button id="mm+" aria-label="Next month">›</button></div><p id="mm-p"></p><div id="mm-g"></div></div>
+</main>
+<main id="v-find" hidden>
+<style>
+#v-find .in{padding-block:24px 48px}#form p{margin:8px 0 20px;max-width:62ch}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:10px 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+legend{font-weight:700;padding:0 10px 0 0}label{font-size:15px;color:var(--mute)}label input,label select{color:var(--ink);font-size:17px}
+.seg{display:flex;grid-column:1/-1}.seg.e{grid-column:3}.seg.w3{grid-column:2/-1}.seg button{flex:1;padding:6px 4px;border-color:var(--mute);border-radius:8px 0 0 8px}.seg button+button{border-left:0;border-radius:0}.seg button:last-child{border-radius:0 8px 8px 0}.seg button[aria-pressed=true]{background:#12303f;color:#fff;border-color:#12303f;box-shadow:inset 0 -4px #ffb38f}
+.sets{display:grid;column-gap:32px}@media(min-width:820px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rb{grid-column:1/3;padding:6px 8px}.rb[data-r=hera]{grid-column:1}.rb[aria-expanded=true]{background:#12303f;color:#fff;border-color:#12303f}.rr{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;background:var(--soft);padding:10px;border-radius:8px}.rr .seg{grid-column:auto}#res u{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%;border:1.5px solid var(--c2);vertical-align:-1px}.act{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + var(--sb))}.act #cm2{flex:1 0 100%;margin:0;color:var(--red);font-weight:600;font-size:16px;line-height:1.35}.seg button.off{opacity:.45}.act .main{flex:1;max-width:320px}
+#see{margin:0 0 10px;border-color:var(--acc);color:var(--acc);width:100%;max-width:420px}#sum{font-size:20px;font-weight:600;margin:18px 0 8px}
+#res button{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2px 12px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 4px}
+#res b{font:700 20px "Frank Ruhl Libre",Georgia,serif}#res span{font-weight:400;font-size:16px}#res button>:nth-child(3){color:var(--mute)}
+#res .w{grid-column:1/-1;color:var(--mute)}
+#res button:hover{background:var(--soft)}
+</style>
+<div class="in"><form id="form"><h2>Search any field</h2><p>After a search, the Calendar page shows the month of the first match. Fill in only what you know. Pick B.C. or A.D. under the year, or Hebrew for a Hebrew year such as 5787. Tap Range of years to add an end year. Hebrew dates are searched in the Hillel II calendar. Dates before 15 October 1582 are searched as Julian.</p>
+<div class="sets" id="sets"></div>
+<div class="act"><p id="cm2" role="status" hidden></p><button class="main">Search</button><button type="button" id="clear">Clear</button><button type="button" id="copy" hidden>Copy results</button></div></form>
+<p id="sum" role="status"></p><button id="see" hidden></button><div id="res"></div><button id="more" hidden style="margin-top:12px">Show 50 more</button></div>
+</main>
+<main id="v-hol" hidden>
+<style>
+#v-hol>.in{padding-block:20px 56px}#v-hol .seg{max-width:560px}#v-hol .seg button{font-size:16px}
+.hy{display:flex;align-items:center;gap:8px;margin:16px 0 12px;flex-wrap:wrap}.hy label{color:var(--ink);font-size:17px;font-weight:600}.hy input{width:96px;text-align:center;font-weight:700;font-size:20px}.hy button{width:48px;padding:0;font-size:24px}.hm{max-width:560px;margin-top:0}.hm select{flex:1;width:auto;font-weight:700;font-size:20px;text-align:center;text-align-last:center}#h-c{margin:0 0 14px;font-size:18px;font-weight:700}#h-g{max-width:560px}
+#h-err{color:var(--red);font-weight:600;margin:0 0 10px}.hn{color:var(--mute);margin:0 0 14px;max-width:66ch}
+.ht{width:100%;border-collapse:collapse;max-width:820px}.ht th{position:sticky;top:47px;top:calc(var(--st,0px) + 47px);background:var(--bg);text-align:center;font-size:15px;color:var(--mute);padding:8px 2px;border-bottom:2px solid var(--mute);z-index:1}.ht th:first-child{text-align:start}
+.ht td{border-bottom:1px solid var(--line);text-align:center;padding:3px 2px;width:27%;color:var(--mute)}.ht td:first-child{text-align:start;width:auto;padding:8px 8px 8px 4px;color:var(--ink);line-height:1.25}.ht td small{display:block;color:var(--mute);font-size:14px}
+.ht td button{display:block;width:100%;border:0;background:none;padding:4px 0;line-height:1.15;color:var(--ink);white-space:nowrap}.ht td button small{font-weight:400}.ht .same td{background:var(--c1)}.ht .k1 td:first-child,.ht .k2 td:first-child{font-weight:700}.ht .k2 td{border-block:2px solid var(--acc)}.ht .k2 td:first-child{font:700 21px "Frank Ruhl Libre",Georgia,serif}
+.sw.q{background:var(--c3)}.sw{display:inline-block;width:16px;height:16px;border-radius:4px;background:var(--c1);border:1px solid var(--mute);vertical-align:-3px;margin-right:6px}
+.seg small{display:block;font-weight:400;font-size:14px;line-height:1.2}.rd{color:var(--rub)!important}.ow{gap:3px}.ow b.rd{font-weight:700}
+.oc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:64px;padding:5px 0 5px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink)}.oc.rd{color:var(--ink)!important;background:var(--redbg)}.wk .oc>b{font-size:19px;font-weight:700;line-height:1.15;color:var(--ink)}.wk .oc.rd>b{color:var(--rub)}.oc.fq{background:var(--fq);border-color:var(--fql)}.oc>small{position:absolute;top:3px;right:4px;font-size:11px;line-height:1;color:var(--mute)}.oc:has(>small)>b{align-self:flex-start;padding-left:5px}.oc.tdy,.fld.tdy{outline:3px solid var(--c2);outline-offset:-1px}.oc .tgs{margin-top:1px}.oc .tg{font-size:10.5px;padding:0 1.5px;border-width:1px}
+.fi{flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fi.n{color:var(--fn)}.fi.o{color:var(--fo);fill:currentColor;fill-opacity:.25}.fi.f{color:var(--ff);fill:currentColor;fill-opacity:.2}.fi.d{color:var(--fd);fill:currentColor;fill-opacity:.2}.fei{flex:none}
+.hbd{position:absolute;bottom:2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--hb)}.hbd.lg{position:static;flex:none;display:inline-block;width:12px;height:12px;margin:0 7px}.fqs{flex:none;width:26px;height:26px;border-radius:7px;background:var(--fq);border:1px solid var(--fql)}.rn{width:26px;text-align:center;color:var(--rub);font-size:20px}
+.fel,.fld,.hbi{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;min-height:54px;margin:6px 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;text-align:start;line-height:1.3;font-weight:400}.fel span:not(.tgs,.tg),.fld>span,.hbi span{flex:1;min-width:0}.fel small,.fld small,.hbi small{display:block;color:var(--mute);font-weight:400;font-size:15px}.fld small.od{display:inline-block}.fld>b{flex:none;min-width:1.9em;padding:5px 0;border-radius:9px;background:var(--fq);text-align:center;font-size:20px}
+.wide{width:100%;max-width:560px;margin:6px 0 0}#h-now{width:100%;max-width:560px;margin:0 0 12px}.fcn{max-width:560px;margin:22px 0 0;padding:4px 14px 2px;border:1px solid var(--fql);border-radius:14px}.fcn button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:8px 0;padding:6px 12px;border:1px solid var(--line);border-radius:12px;text-align:start;font-weight:400;line-height:1.3}.fcn button span{flex:1}.fcn button b{font-size:20px}.fcn i{font-style:normal;font-size:24px;line-height:1;color:var(--rub)}.fcn button.fct{border:0;padding:0 12px 0 4px}.fcn .fct b{font-size:42px;line-height:1;color:var(--fn)}
+#h-cx h3,.fcn h3{font-size:22px;margin:14px 0 6px}.flh{display:flex;align-items:center;gap:10px}.flt{font-weight:700;margin:0 0 6px}.flj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:560px;margin:12px 0}.flj button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;padding:4px;border:1px solid var(--fql);background:var(--fq);line-height:1.2}.flj b{font-size:19px}.flj button:disabled{background:none;border-color:var(--line);color:var(--mute);opacity:.6}.flm{margin:20px 0 0;border-top:1px solid var(--line);scroll-margin-top:60px}.flm h3{color:var(--rub)}.flm .hn{margin:0 0 6px}
+.yl{display:block;width:100%;max-width:560px;text-align:start;border:0;border-bottom:1px solid var(--line);border-left:4px solid transparent;border-radius:0;padding:8px 2px 8px 12px;font-weight:700;line-height:1.3}.yl small{display:block;color:var(--mute);font-weight:400;font-size:15px}.yl.fe{border-left-color:var(--rub);color:var(--rub)}.yl.ff{border-left-color:var(--fn);color:var(--fn)}.yl.ss{border-left-color:var(--mute)}
+.hl .fel{border:1px solid var(--line);border-radius:12px;padding:6px 12px}#h-ml:has(.fel)+.key{margin-top:16px;flex-direction:column;align-items:flex-start}.pcs{display:flex;gap:8px;margin:12px 0 0}#h-d .dti{font:700 20px/1.3 "Frank Ruhl Libre",Georgia,serif;margin:8px 0}#h-d .ofs{display:flex;align-items:center;gap:12px}#h-k .fi{width:26px}
+.key{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}.key small{display:block;color:var(--mute)}.key li{display:flex;align-items:center;gap:8px}.key .c{width:42px;min-height:40px;flex:none}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.wk b{font-size:14px;color:var(--mute);font-weight:600}
+.c{position:relative;padding:2px 0;min-height:50px;border:2px solid transparent;border-radius:8px;background:var(--soft);font:700 18px "Frank Ruhl Libre",Georgia,serif;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.c svg{width:20px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c.r{border-color:var(--red)}.c.r svg{color:var(--red)}.c.x{background:#c8102e;border-color:#c8102e;color:#fff}.c.x svg{color:#fff}
+.cr{fill:currentColor;stroke:none;color:var(--acc);width:11px;height:14px;display:inline-block;vertical-align:-1px;margin-right:5px;flex:none}.c .cr{position:absolute;top:2px;right:1px;margin:0;width:10px;height:13px;fill:currentColor;stroke:none;color:var(--acc)}.c.r .cr{color:var(--acc)}.c.x .cr{color:#fff}.wk .c{min-height:60px}.tg{display:inline-block;font:700 12px/1.25 Assistant,system-ui,sans-serif;border-radius:4px;padding:0 3px;border:1.5px solid;white-space:nowrap}.tg.g1{background:#1a5fa8;border-color:#1a5fa8;color:#fff}.tg.u1{background:#5b3d9e;border-color:#5b3d9e;color:#fff}.tg.g2{background:var(--bg);color:light-dark(#1a5fa8,#8fc2f5);border-color:currentColor}.tg.u2{background:var(--bg);color:light-dark(#5b3d9e,#c9b6f5);border-color:currentColor}@supports not (color:light-dark(#000,#fff)){.tg.g2{color:#1a5fa8;background:#fff}.tg.u2{color:#5b3d9e;background:#fff}}.tgs{flex:none;display:inline-flex;gap:2px;vertical-align:1px}.c .tgs{margin-top:1px}.c .tg{font-size:10.5px;padding:0 1.5px;border-width:1px}.hl{list-style:none;margin:14px 0 0;padding:0;max-width:560px}.hl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 2px;line-height:1.25}.hl small{display:block;font-weight:400;color:var(--mute);font-size:14px}.grid .tgs{display:flex;justify-content:center;margin-top:2px}.grid button .tg{display:inline-block;font:700 10.5px/1.25 Assistant,system-ui,sans-serif;padding:0 1.5px;border-width:1px}#fl .tg{color:#fff;font-weight:700}#fl .tg.g2{color:light-dark(#1a5fa8,#8fc2f5)}#fl .tg.u2{color:light-dark(#5b3d9e,#c9b6f5)}.ht .cv td{height:44px}.c.tdy{outline:3px solid var(--c2);outline-offset:1px}
+#h-q{max-width:560px;margin:14px 0 12px}#h-sl h3,#h-d h3{font:700 21px "Frank Ruhl Libre",Georgia,serif;margin:22px 0 2px}#h-sl{max-width:720px}
+.st{border-bottom:1px solid var(--line)}.st summary{cursor:pointer;padding:10px 4px;min-height:44px;font-weight:600;line-height:1.3}.st summary small{display:block;font-weight:400;font-size:15px;color:var(--mute)}.st p{margin:0 4px 14px;max-width:62ch}
+#h-d{border:0;border-radius:14px;padding:0;width:min(560px,calc(100vw - 24px));max-height:86vh;background:var(--bg);color:var(--ink);overflow:auto}#h-d::backdrop{background:#0009}#h-d>div{padding:0 18px 22px}#h-d header{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:1}#h-d h2{font-size:24px}#h-d ul{margin:4px 0 0;padding:0;list-style:none}#h-d li{padding:4px 0}#h-d li small{display:block;color:var(--mute);font-size:14px}#h-d dl{margin-top:6px}#h-d dd{font-size:18px}#h-d .fs{padding-bottom:12px;border-bottom:1px solid var(--line)}#h-d .fs:last-child{border:0}#h-d .fs p{margin:4px 0 8px}#h-d h4{font-size:15px;color:var(--mute);margin:10px 0 0}#h-d p.fw{color:var(--mute);margin:6px 0}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-c" viewBox="0 0 11 14"><path d="M4.200 0h2.600v3.600h4v2.500h-4V14H4.200V6.100h-4V3.600h4z"/></symbol><symbol id="i-n" viewBox="0 0 20 14"><path d="M6 3l8 8M14 3l-8 8"/></symbol><symbol id="i-o" viewBox="0 0 20 14"><path d="M10 1c2.600 3.400 4 5.200 4 7.300a4 4 0 0 1-8 0C6 6.200 7.400 4.400 10 1z"/></symbol><symbol id="i-f" viewBox="0 0 20 14"><path d="M2 7c3-5 9-5 12 0-3 5-9 5-12 0zM14 7l4-3.500v7zM5.500 6.200v.1"/></symbol><symbol id="i-d" viewBox="0 0 20 14"><path d="M2.500 7L16 2.500a4 4 0 0 1 1.500 4.500v5h-15zM2.500 7h15M7 10h.1M12 9.500h.1"/></symbol><symbol id="i-a" viewBox="0 0 20 14"><circle cx="10" cy="7" r="5.600"/><path d="M6 11l8-8"/></symbol></svg>
+<div class="in"><div class="seg" role="group" aria-label="Holidays view"><button data-hv="list">Christian</button><button data-hv="heb">Hebrew</button><button data-hv="cal">Fasting calendar</button><button data-hv="st">Saints</button></div>
+<div id="h-yb"><form class="hy" id="h-f"><button type="button" id="h-" aria-label="Year before">‹</button><label for="h-y">Year</label><input id="h-y" inputmode="numeric" autocomplete="off"><button type="button" id="h+" aria-label="Year after">›</button></form><p id="h-err" role="alert" hidden></p></div>
+<div id="h-list"><p class="hn"><i class="sw"></i>Same day in both Churches. <svg class="cr" aria-hidden="true"><use href="#i-c"/></svg>Religious holiday. <span class="tgs"><span class="tg g1">GR</span><span class="tg u1">US</span></span> Day off in Greece or the USA; <span class="tgs"><span class="tg g2">GR</span><span class="tg u2">US</span></span> well known, but not a general day off. All dates are Gregorian. Tap a date to see that day.</p><table id="h-t" class="ht"><thead><tr><th scope="col">Holiday</th><th scope="col">Catholic</th><th scope="col">Orthodox</th></tr></thead><tbody></tbody></table></div>
+<div id="h-heb"><p class="hn" id="h-hp"></p><table id="h-ht" class="ht"><thead><tr><th scope="col">Holiday</th><th scope="col">Date</th></tr></thead><tbody></tbody></table></div>
+<div id="h-cal"><div id="h-cm"><div class="seg" role="group" aria-label="Church" style="margin-bottom:14px"><button data-hc="o">Orthodox<small>New Calendar</small></button><button data-hc="j">Orthodox<small>Old Calendar</small></button><button data-hc="c">Catholic</button></div><div class="hy hm"><button id="hm-" aria-label="Month before">‹</button><select id="h-m" aria-label="Month"></select><button id="hm+" aria-label="Next month">›</button></div><button id="h-now" hidden>Today</button><p id="h-c" role="status"></p><div id="h-g"></div><ul class="hl" id="h-ml"></ul><ul class="key" id="h-k"></ul><div id="h-cb"></div></div><div id="h-cx" hidden></div></div>
+<div id="h-st"><input id="h-q" type="search" aria-label="Search the saints" placeholder="Search a name, a place or 17 January" autocomplete="off"><div class="seg" role="group" aria-label="Order of the saints"><button data-hs="az">A to Z</button><button data-hs="day">By day</button></div><div class="hy hm" id="h-sb" style="margin:12px 0 0"><button id="hs-" aria-label="Month before">‹</button><select id="h-sm" aria-label="Month of the saints"></select><button id="hs+" aria-label="Next month">›</button></div><p class="hn" id="h-n" role="status" style="margin-top:12px"></p><div id="h-sl"></div></div>
+</div>
+</main>
+<dialog id="h-d" aria-labelledby="h-dt"><div><header><h2 id="h-dt"></h2><button id="h-x">Close</button></header><div id="h-db"></div></div></dialog>
+<main id="v-notes" hidden>
+<style>#v-notes .in{padding-block:24px 56px}#v-notes section{max-width:66ch;margin-bottom:22px}#v-notes h2{margin-bottom:6px}#v-notes p{margin:0 0 8px}</style>
+<div class="in">
+<section><h2>New Moons and Full Moons</h2><p>A dark circle in the month grid marks the New Moon and a light one the Full Moon. In the Hebrew calendar, one that comes after sunset is on the next Hebrew day’s square.</p><p>The Hillel II calendar shows its own New Moon, the molad. It is an average, not the real Moon, so the two can differ by several hours. Its Full Moon is set half an average month later. The times below are for the real Moon.</p><p>New Moon and Full Moon times follow the formulas behind NASA’s Six Millennium Catalog of Phases of the Moon, which are Jean Meeus’s. They were compared with 182 New Moons and 75 Full Moons read from the NASA tables between 2000 B.C. and A.D. 3000. The largest difference was one minute.</p><p>Times are for the city you choose. For early dates that is time by the sun there. Later it is the city’s own clock, summer time included: from 1847 in London, 1883 in New York, 1916 in Athens and 1918 in Jerusalem. Future years assume today’s summer time rules.</p></section>
+<section><h2>Choosing a city</h2><p>The city sets the New Moon and Full Moon times, and the sunset used for the picture of the Moon. The Hillel II calendar is the same everywhere.</p><p>“My location” asks your browser for your place, or you type one. The app rounds it to about 10 km and never sends it to us. Your browser may use the location service of its maker to find it. Times use the time zone of your device. If you travel, tap “Find me again”.</p></section>
+<section><h2>Before 2000 B.C.</h2><p>NASA’s catalog begins in 2000 B.C. Earlier New Moons are calculated and marked. The Earth’s rotation that long ago is uncertain by hours, so some days may be off by one.</p></section>
+<section><h2>The Hebrew day</h2><p>A Hebrew day runs from sunset to sunset, so it has two dates, such as 27/28 March: it begins on the evening of the first and lasts until sunset on the second. The weekday, the Julian Day number and the square in the month grid go by the second, its daytime, as in printed Jewish calendars. Searching for either a Julian or a Gregorian date finds the Hebrew day of that daytime.</p></section>
+<section><h2>Hebrew holidays</h2><p>In the Hebrew calendar, each religious holiday is named on its day. Tap the day to read what it is. Modern national days of Israel are not included.</p><p>The feasts of Leviticus 23, Second Passover and the new months are marked in every year, even before they were kept. Others start from about the time they began: the fasts for Jerusalem and the Temple from 586 B.C., Purim from 473 B.C., Hanukkah from 164 B.C., Tu BiShvat from A.D. 200, the Fast of Esther from 750, Simchat Torah from 1000 and Lag BaOmer from 1200. The last four are rough dates. Purim is in Adar II when there are 13 months.</p><p>A fast on the Sabbath moves to Sunday, and the Fast of Esther moves back to Thursday. The Day of Atonement never moves.</p><p>Firstfruits is on 16 Nisan, and Weeks is the 50th day counted from it, as in rabbinic practice. Others have counted from the Sunday after Passover, which gives a different date. The number of days is the one kept in Israel. Each holiday begins at sunset on the evening before its daytime date, except the fasts kept from dawn. The explanations are short summaries, and customs differ between communities.</p></section>
+<section><h2>The Hebrew calendar</h2><p>Hebrew dates follow Hillel II, the calculated calendar traditionally credited to Hillel II, about A.D. 359, and still in use today. It uses an average New Moon (the molad), a 19-year leap cycle and rules that postpone Rosh Hashanah. Earlier dates extend the same rules backwards to its year 1, in 3761 B.C.</p></section>
+<section><h2>Years and calendars</h2><p>The buttons on the Calendar page choose which calendar the main date and month grid follow. Dates before the Hebrew year 1 are shown as Julian or Gregorian only. The search box above reads a typed date in the calendar you picked.</p><p>When you search a Hebrew date with a B.C. or A.D. year, that is the Julian year the day falls in, or the Gregorian year from 15 October 1582. The Hebrew year is the modern count, changing at 1 Tishrei. There is no year 0 between 1 B.C. and A.D. 1.</p><p>Julian dates before 45 B.C. extend that calendar backwards. The Gregorian calendar began on 15 October 1582, and earlier Gregorian dates are calculated back and shown in red. They can’t be searched, because dates in history books from before then are Julian. The gap between the two grows by 3 days every 400 years: the Gregorian date is 2 days earlier in A.D. 27, the same in the 200s, 10 days later in 1582 and 13 days later today. The Julian Day number is the one that begins at noon Universal Time on the daytime date.</p></section>
+<section><h2>Holidays and fasts</h2><p>The list and the fasting calendar work for the years 1583 to 2799. Catholic dates follow today’s General Roman Calendar, and Orthodox dates follow the Church of Greece. That Church moved its fixed feasts to the new calendar on 23 March 1924, so earlier Orthodox dates are the old Julian ones turned into Gregorian dates. Some Orthodox Churches, such as those of Russia, Serbia and Jerusalem, still keep the old dates.</p><p>The Orthodox fasting calendar is the same as in the app The Complete Greek Orthodox Church Services. It follows the stricter order kept in Greece: in the fasts of Christmas and of the Apostles, oil is allowed on Monday, Tuesday and Thursday, and fish on Saturday and Sunday (before Christmas, until 12 December). Customs differ in places. The Old Calendar button shows the feasts and fasts of the Orthodox who still use the Julian calendar. The Catholic days are those of the Church’s general law today, and bishops in each country can change the Friday rule. In some countries the Epiphany, the Ascension and Corpus Christi move to a Sunday. Ask your priest, and your doctor if you have a health condition.</p></section>
+<section><h2>Moon month</h2><p>Tap Moon month on the Calendar page to see the Moon for every day of a month. Each picture and percentage is for sunset in the city you chose. New Moon and Full Moon are written on their days with the time, and on those days the picture is for that exact moment. The picture is NASA’s map of the Moon, and the app draws the shadow for each day.</p></section>
+<section><h2>Greek and US holidays</h2><p>A full label, GR or US, marks a general day off: the public holidays of Greece and the federal holidays of the USA. A pale label marks a well-known day that is not a general day off. On the Calendar page they show when Gregorian is selected.</p><p>Greek religious days off follow the Orthodox dates. When a US federal holiday falls on a weekend, most government offices close on the nearest Friday or Monday, and this is noted. Future years follow today’s rules.</p><p>US holidays start in the year they were first kept in this form. Greek ones start in 1925, just after Greece changed its calendar. The first years of the pale labels, and of May Day in Greece, are approximate.</p></section>
+<section><h2>Saints</h2><p>Almost every day has at least four Orthodox saints or feasts. A few, mostly great feasts, have fewer. From January to July their days are based on the <a href="https://apostoliki-diakonia.gr/?p=36095" style="color:var(--acc)">calendar of saints published by the Apostoliki Diakonia of the Church of Greece</a>. Saints added to those months from other Orthodox sources are marked. That English calendar stops at July, so the days from August to December come from other Orthodox lists of saints, not from the Church of Greece’s own page. Some local saints of other countries are left out. Catholic saints’ days are from the General Roman Calendar, as listed on Wikipedia. They are marked “Catholic” and come after the Orthodox ones. A saint whom both Churches keep on the same day is listed once.</p><p>The saints of each day are in order of importance: the feasts first, then the best known saints. The Church gives no complete ranking, so part of the order is this app’s own choice.</p><p>The short stories were written for this app, using published lives of the saints, including those of the Orthodox Church in America. “By tradition” marks what is handed down but not certain. This is not an official app of any Church.</p></section>
+<section><h2>Privacy</h2><p>The app collects no information. It has no account, no advertisements and no tracking.</p><p>When you read online, it keeps nothing on your device: it forgets the calendar and the place you picked when you close it. The browser itself may hold temporary files for a while, and the page in its history, as with any website. If you choose to keep the app, then the app, your calendar and your place stay only on your device, and we never see them. One button at the end of the Calendar page removes them all.</p><p>The page is kept on GitHub. Like every web host, GitHub sees the internet address of whoever opens it. We do not collect it.</p></section>
+<section><h2>Credit</h2><p>Moon picture: NASA’s Scientific Visualization Studio, CGI Moon Kit, from Lunar Reconnaissance Orbiter data. NASA has not endorsed this app.</p><p>Moon Phase Predictions by Fred Espenak, NASA/GSFC, used for comparison. <a href="https://eclipse.gsfc.nasa.gov/phase/phasecat.html" style="color:var(--acc)">Open the NASA catalog</a></p></section>
+</div></main>
+<script src="months.js?v=b92547b9"></script>
+<script src="fullmoon.js?v=c51eaeb7"></script>
+<script src="astro.js?v=ce634471"></script>
+<script src="holidays.js?v=15cff2e2"></script>
+<script src="sundays.js?v=a81e7f41"></script>
+<script src="church.js?v=51cf75c1"></script>
+<script src="saints.js?v=7157951a"></script>
+<script src="feasts.js?v=dbc5b404"></script>
+<script>
+{
+const $=i=>document.getElementById(i),{floor,min,max}=Math;
+// ---------- calendar data ----------
+const raw=atob(MOON.data),N=raw.length/2,ST=new Int32Array(N+1),NM=new Float64Array(N+1);
+NM[0]=MOON.minute0;
+for(let i=0;i<N;i++){const v=raw.charCodeAt(2*i)|raw.charCodeAt(2*i+1)<<8;NM[i+1]=NM[i]+42000+(v&1023);}
+// ST: two days after each New Moon; it only divides the days into stretches of one New Moon each
+for(let i=0;i<=N;i++)ST[i]=floor((NM[i]+861)/1440)+2;
+// cities: lon4 = minutes of sun time ahead of UT; from = when clocks went over to standard time (Julian minute); std = that time's offset
+const CITIES={jer:{lat:31.778,lon:35.235,n:'Jerusalem',in:'at Jerusalem',tz:'Asia/Jerusalem',lon4:140.94,sun:141,from:2421594.5*1440,std:120},ath:{lat:37.984,lon:23.728,n:'Athens',in:'in Athens',tz:'Europe/Athens',lon4:94.912,sun:95,from:2421072.5*1440,std:120},
+ nyc:{lat:40.713,lon:-74.006,n:'New York City',in:'in New York City',tz:'America/New_York',lon4:-296.024,sun:-296,from:2409133.5*1440,std:-300},lon:{lat:51.507,lon:-.128,n:'London',in:'in London',tz:'Europe/London',lon4:-.512,sun:0,from:2395996.5*1440,std:0}};
+let loc='jer';
+const LO=MOON.first,HI=MOON.last,G0=2299161,CATALOG=990923.5*1440;
+const HN=['','Nisan','Iyar','Sivan','Tammuz','Av','Elul','Tishrei','Cheshvan','Kislev','Tevet','Shevat','Adar','Adar I','Adar II'];
+const HH=['','ניסן','אייר','סיון','תמוז','אב','אלול','תשרי','חשון','כסלו','טבת','שבט','אדר','אדר א׳','אדר ב׳'];
+const MN=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const jdn=(y,m,d,g)=>{const a=floor((14-m)/12),Y=y+4800-a,M=m+12*a-3;return d+floor((153*M+2)/5)+365*Y+floor(Y/4)+(g?-floor(Y/100)+floor(Y/400)-32045:-32083)};
+const cal=(J,g)=>{let b=0,c;if(g){const a=J+32044;b=floor((4*a+3)/146097);c=a-floor(146097*b/4)}else c=J+32082;const d=floor((4*c+3)/1461),e=c-floor(1461*d/4),m=floor((5*e+2)/153);return[100*b+d-4800+floor(m/10),m+3-12*floor(m/10),e-floor((153*m+2)/5)+1]};
+const ys=y=>y>0?'A.D. '+y:(1-y)+' B.C.';
+const ds=(J,g)=>{const[y,m,d]=cal(J,g);return d+' '+MN[m]+' '+ys(y)};
+// both dates of a Hebrew day, evening / daytime
+const pr=(k,g)=>{const a=cal(k-1,g),b=cal(k,g),L=c=>c[2]+' '+MN[c[1]];return a[0]!=b[0]?ds(k-1,g)+' / '+ds(k,g):a[1]!=b[1]?L(a)+' / '+L(b)+' '+ys(b[0]):a[2]+'/'+L(b)+' '+ys(b[0])};
+// days that the Gregorian date is ahead of the Julian one: -2 in A.D. 27, 0 in the 200s, 10 in 1582, 13 today
+const gap=k=>{const[y,m,d]=cal(k,1);return jdn(y,m,d)-k};
+const gapText=k=>{const n=gap(k),a=Math.abs(n);return n?a+(a==1?' day ':' days ')+(n>0?'later':'earlier')+' than the Julian date':'Same as the Julian date'};
+const wd=J=>(J+1)%7;
+const at=J=>{let a=0,b=N-1;while(a<b){const m=(a+b+1)>>1;ST[m]<=J?a=m:b=m-1}return a};
+// minutes that the chosen city is ahead of UT at Julian minute m: sun time at first, later the city's clock, summer time included
+const hfs={},clock=tz=>{if(hfs[tz]===undefined)try{hfs[tz]=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}catch(e){hfs[tz]=null}return hfs[tz]};
+const offset=(c,m)=>{const f=c.tz&&clock(c.tz),d=new Date((m-2440587.5*1440)*6e4),t=f?f.format(d).split(':'):[];if(t.length!=2)return c.std;const o=(+t[0]*60+ +t[1]-d.getUTCHours()*60-d.getUTCMinutes()+2880)%1440;return o+1440*Math.round((c.lon4-o)/1440)};
+const ahead=m=>{const c=CITIES[loc];return m<c.from?c.sun:offset(c,m)};
+const jt=m=>(loc=='gps'?'Local':CITIES[loc].n)+' time'+(m<CITIES[loc].from?', by the sun':'');
+const FR=atob(FULLMOON),fr=i=>FR.charCodeAt(2*i)|FR.charCodeAt(2*i+1)<<8,FT=i=>NM[i]+19000+(fr(i)&4095);
+// a New Moon (f false) or Full Moon (f true): J its date and h its time in the chosen city
+const OA=new Int16Array(N+1).fill(-9999),OB=OA.slice(),nmp=(i,f)=>{const m=f?FT(i):NM[i],o=f?OB:OA,t=m+720+(o[i]>-9999?o[i]:o[i]=ahead(m)),J=floor(t/1440),r=t-J*1440;return{J,h:String(floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')}};
+// ---------- fixed calendar (Hillel II): molad, 19-year cycle and postponements ----------
+const el=y=>{const m=floor((235*y-234)/19),d=29*m+floor((12084+13753*m)/25920);return 3*(d+1)%7<3?d+1:d};
+const ny=y=>{const a=el(y-1),b=el(y),c=el(y+1);return 347998+b+(c-b==356?2:b-a==382?1:0)};
+const FS=[],FC=[],FY=[],FM=new Map();
+for(let y=1,a=ny(1);y<6763;y++){const b=ny(y+1),n=b-a,lp=(7*y+1)%19<7,c=n%10;let s=a;
+ for(const[m,l]of[[7,30],[8,c==5?30:29],[9,c==3?29:30],[10,29],[11,30],...(lp?[[13,30],[14,29]]:[[12,29]]),[1,30],[2,29],[3,30],[4,29],[5,30],[6,29]]){FM.set(y*16+m,s);FS.push(s);FC.push(m);FY.push(y);s+=l}a=b}
+const fat=J=>{let a=-1,b=FS.length-1;while(a<b){const m=(a+b+1)>>1;FS[m]<=J?a=m:b=m-1}return a};
+const fds=J=>{const x=fat(J);return x<0?'':J-FS[x]+1+' '+HN[FC[x]]+' '+FY[x]};
+// the formula's own New Moon (molad) of month x, in parts of 1/18 minute from midnight, Jerusalem sun time; its Full Moon is half a month later
+const MP=(x,f)=>347998*25920-876+x*765433+(f?382716.5:0),hmp=(x,f)=>{const P=MP(x,f),D=floor(P/25920),m=floor((P-D*25920)/18);return{J:D,H:floor((P+6480)/25920),h:String(floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}};
+// ---------- feasts: a list of [id, name, day of the feast] for one Hebrew day ----------
+// c month code, d day, k daytime date, nis first day of the Nisan two months back (for Weeks), pl length of the month before (for Hanukkah)
+const HF=window.HEBREW,FEASTS=Object.entries(HF).map(([k,v])=>[k,v.n]),FN=Object.fromEntries(FEASTS),MAJ=new Set(['pas','unb','fir','wee','tru','ato','tab','eig','han','pur']),big10=l=>l.filter(f=>MAJ.has(f[0]));
+// a fast on the Sabbath moves to Sunday; the Fast of Esther moves back to Thursday. Day 30 also belongs to the new month
+const feast=(c,d,k,nis,pl)=>{const o=[],w=wd(k),yr=y=>cal(k)[0]>=y,fast=(id,n,y)=>{if((d==n&&w!=6||d==n+1&&!w)&&yr(y))o.push([id,'',0,d!=n])};
+ if(c==1){if(d==14)o.push(['pas']);if(d>14&&d<22)o.push(['unb','',d-14]);if(d==16)o.push(['fir'])}
+ else if(c==2){if(d==14)o.push(['sec']);if(d==18&&yr(1200))o.push(['lag'])}
+ else if(c==4)fast('tam',17,-585);else if(c==5)fast('av',9,-585);
+ else if(c==3){if(k==nis+64)o.push(['wee'])}
+ else if(c==7){if(d==1)o.push(['tru']);fast('ged',3,-585);if(d==10)o.push(['ato']);if(d>14&&d<22)o.push(['tab','',d-14]);if(d==22){o.push(['eig']);if(yr(1000))o.push(['sim'])}}
+ else if(c==9||c==10){const n=c==9?d-24:pl-24+d;if(n>0&&n<9&&yr(-163))o.push(['han','',n]);if(c==10)fast('tev',10,-585)}
+ else if(c==11){if(d==15&&yr(200))o.push(['tub'])}
+ else if(c==12||c==14){if(d==14&&yr(-472))o.push(['pur']);if((d==13&&w!=6||d==11&&w==4)&&yr(750))o.push(['est','',0,d!=13])}
+ if(d==1&&c!=7||d==30)o.push(['rho']);
+ return o};
+const xf=(k,x=fat(k))=>x<0?[]:feast(FC[x],k-FS[x]+1,k,x>1?FS[x-2]:-99,x?FS[x]-FS[x-1]:30);
+const fname=f=>FN[f[0]]+(f[2]?', day '+f[2]:'');
+// ---------- day view ----------
+let J,seen,tab='day',vw='x'; // vw: calendar shown, x Hebrew (Hillel II), j Julian, g Gregorian (calculated back before 15 October 1582)
+const HS=['','Nis','Iyar','Siv','Tam','Av','Elul','Tish','Ches','Kis','Tev','Shev','Adar','AdI','AdII'];
+const isG=k=>vw=='g'||vw!='j'&&k>=G0,vc=k=>cal(k,isG(k));
+const vj=(y,m,d)=>jdn(y,m,d,vw=='g');
+function civil(k){const[y,m,d]=vc(J),t=y*12+m-1+k,Y=floor(t/12),M=t-Y*12+1,l=M==12?31:vj(Y,M+1,1)-vj(Y,M,1);show(vj(Y,M,min(d,l)))}
+// ---------- my location: from the phone's GPS or typed in; everything is worked out and kept on this device ----------
+const place=c=>{CITIES.gps=c};
+function gpsCity(lat,lon){let tz;try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+ const c={lat,lon,n:'Your location',in:'at your location',tz,lon4:lon*4,sun:Math.round(lon*4),std:Math.round(lon/15)*60};
+ // clocks left sun time in the last year whose offset wasn't a whole number of quarter hours
+ let y=1840;for(let k=1840;k<1975;k++)if(offset(c,(jdn(k,1,1,1)-.5)*1440)%15)y=k+1;c.from=(jdn(y,1,1,1)-.5)*1440;return c}
+const coord=(v,a,b)=>Math.abs(v).toFixed(1)+'° '+(v<0?b:a),coords=(c=CITIES.gps)=>coord(c.lat,'N','S')+', '+coord(c.lon,'E','W');
+const gsay=t=>{$('gs').textContent=t};
+function setPlace(lat,lon){lat=Math.round(lat*10)/10;lon=Math.round(lon*10)/10;
+ if(Math.abs(lat)>62)return gsay('Places beyond 62° north or south can’t be used, because the Sun hardly sets there in summer. Choose a city or type another place.');
+ place(gpsCity(lat,lon));try{STO().setItem('cclt-gps',JSON.stringify({lat,lon}))}catch(e){}$('gf').hidden=true;$('gt').setAttribute('aria-expanded',false);setLoc('gps')}
+const CITY_OK=()=>!!CITIES.gps;
+function typeIt(on){$('gf').hidden=!on;$('gt').setAttribute('aria-expanded',on)}
+async function locate(){$('gp').hidden=false;gsay('Finding your location…');const G=window.Capacitor?.Plugins?.Geolocation,quick={enableHighAccuracy:false,timeout:10000,maximumAge:36e5},exact={enableHighAccuracy:true,timeout:60000,maximumAge:36e5};let why='';
+ try{let p;if(G){const a=await G.requestPermissions();if(a.location!='granted'&&a.coarseLocation!='granted'){why='The app isn’t allowed to use your location.';throw 0}
+   // the quick way uses networks nearby; real GPS works without them but takes longer
+   try{p=await G.getCurrentPosition(quick)}catch(e){if(a.location!='granted')throw e;gsay('Looking for GPS. This can take a minute and works best near a window or outdoors…');p=await G.getCurrentPosition(exact)}}
+  else p=await new Promise((a,b)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(a,b,quick):b());
+  if($('loc').value=='gps')setPlace(p.coords.latitude,p.coords.longitude)}
+ catch(e){if($('loc').value!='gps')return;gsay((why||'Your location couldn’t be found. Check that your browser is allowed to use it.')+' You can type it here instead.'+(loc=='gps'?'':' Still showing '+CITIES[loc].n+'.'));typeIt(true)}}
+const readCoord=(t,lim,neg)=>{const m=t.trim().replace(',','.').match(/^([+-]?\d+(?:\.\d+)?)\s*°?\s*([nsew]?)$/i);if(!m)return NaN;const v=+m[1]*(m[2].toLowerCase()==neg?-1:1);return Math.abs(v)<=lim?v:NaN};
+function setLoc(id){if(id!='gps'&&!CITIES[id])id='jer';const go=()=>{loc=id;OA.fill(-9999);OB.fill(-9999);
+  $('loc').value=loc;$('gp').hidden=loc!='gps';if(loc=='gps')gsay('Your location: '+coords()+'. It stays on this device.');try{STO().setItem('cclt-loc',loc)}catch(e){}
+  show(J);widget();if($('res').innerHTML)run()};
+ if(id=='gps'&&!CITY_OK()){try{const g=JSON.parse(STO().getItem('cclt-gps'));if(g)place(gpsCity(g.lat,g.lon))}catch(e){}if(!CITY_OK())return locate()}
+ go()}
+// ---------- phone widgets: hand the next three years to the app, which draws them ----------
+function widget(){const W=window.Capacitor?.Plugins?.MoonWidget;if(!W||!window.ASTRO)return;const c=CITIES[loc],P=ASTRO.place(c.lat,c.lon),ep=j=>Math.round((j-2440587.5)*86400),k0=today()-1,n=1100,days=[],pct=[],feasts=[],ph=[];
+ const sd=k=>{const g=cal(k,1);return WD[wd(k)].slice(0,3)+' '+g[2]+' '+MN[g[1]].slice(0,3)};let t=ep(ASTRO.sunset(k0-1,P));
+ for(let k=k0;k<k0+n;k++){const u=ep(ASTRO.sunset(k,P));days.push([t,fds(k)]);pct.push(Math.round(ASTRO.lit(k-.5)*1000));for(const f of xf(k))if(f[0]!='rho')feasts.push([t,u,FN[f[0]].replace(/ \(.*/,''),f[2]||0,sd(k-1)]);t=u}
+ for(let i=at(k0)-1;i<N&&ST[i]<k0+n;i++){for(const f of[false,true]){const e=nmp(i,f);ph.push([ep((f?FT(i):NM[i])/1440),f?1:0,sd(e.J)+', '+e.h])}}
+ W.save({data:JSON.stringify({place:loc=='gps'?'My location':c.n,south:c.lat<0,t0:ep(k0-.5),days,pct,feasts,ph,cres:[]})}).catch(()=>{})}
+function setCal(v){vw=['g','x','j'].includes(v)?v:'x';for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.c==vw);try{STO().setItem('cclt-cal',vw)}catch(e){}}
+const days=n=>n+(n==1?' day':' days');
+// the same Moon as on the Moon month page: at sunset, or exactly new or full on the days marked so. Hillel II has its own average Moon: f, the part of its month gone by
+let moonF=[0];function moon(f,hx){moonF=[f,hx];let d={f:(1-Math.cos(2*Math.PI*f))/2,w:f<.5};
+ try{if(!hx)d=mmDay(J,mmPlace());const i=hx?fat(J):at(J);for(let q=max(0,i-1);q<=min(N-1,i+1);q++)for(const u of[false,true]){const e=hx?hmp(q,u):nmp(q,u);if((hx?e.H:e.J)==J)d={f:u?1:0,w:true}}}catch(e){}
+ photo($('moon'),d.f,d.w,CITIES[loc].lat<0&&!hx);$('moon').setAttribute('aria-label','The Moon on this day, '+Math.round(d.f*100)+'% lit')}
+// names on the calendar days in the Hebrew calendars: the most important one of the day
+const fcls=(l,both)=>{l=l.filter(f=>f[0]!='rho');return l.length?!both&&HF[l[0][0]].k=='fast'?'f q':'f':''};
+const flab=l=>{const f=l.find(f=>f[0]=='fir')||l[0];return f?'<em>'+HF[f[0]].s.replace('#',f[2]||'').replace('|','<br>')+'</em>':''};
+const wds=k=>WD[wd(k)].slice(0,3)+' '+ds(k,k>=G0);
+function nextH(on){const b=$('nh');b.hidden=true;if(!on)return;for(let k=J;k<min(HI,J+200);k++){const f=xf(k).find(f=>f[0]!='rho'&&(k==J||!(f[2]>1)));if(!f)continue;const n=k-J;b.hidden=false;b.dataset.j=k;b.textContent=(n?'Next holiday: ':'Today: ')+fname(n?[f[0]]:f).replace(/ \(.*?\)/,'')+(n==1?', from sunset today':n?', in '+n+' days':'');return}}
+// the window about a Hebrew holiday
+function fOpen(k){const l=xf(k);if(!l.length)return;$('h-dt').textContent=fds(k);const ds1=q=>WD[wd(q)]+' '+ds(q,q>=G0);
+ $('h-db').innerHTML=`<p class="fw">Hebrew (Hillel II) date</p>`+l.map(f=>{const h=HF[f[0]],a=f[2]?k-f[2]+1:k,z=a+h.d-1;return`<section class="fs"><h3>${h.n}</h3>${f[2]?`<p class="fw">Day ${f[2]} of ${h.d}</p>`:''}<p>${h.w}</p><h4>How it is kept</h4><p>${h.h}</p><h4>When</h4><p>${h.t=='dawn'?'Dawn to nightfall on '+ds1(k)+'.':'Sunset on '+ds1(a-1)+' to '+(h.t?'nightfall':'sunset')+' on '+ds1(z)+'.'}${f[3]?f[0]=='est'?' Moved from 13 Adar, so that nobody fasts on the Sabbath or the day before it.':' Moved from the day before, which is the Sabbath.':''}</p><h4>Where it is written</h4><p>${h.r}.</p></section>`}).join('');hShow()}
+function show(j){$('cn').hidden=true;J=max(LO,min(HI,j));const early=vw=='x'&&fat(J)<0;if(early)setCal('j');let i=at(J);if(i<N-1&&nmp(i+1).J<=J)i++;const p=nmp(i),nx=nmp(i+1);
+ const V=vc(J),Z=fat(J),hx=vw=='x',X=hx?Z:-1,hb=hx;
+ if(hx){const e=FS[X+1]-FS[X],D=J-FS[X]+1;$('title').textContent=D+' '+HN[FC[X]];$('sub').textContent=HH[FC[X]]+'  ·  Hebrew year '+FY[X];$('cnt').textContent=`Day ${D} of ${e}. ${HN[FC[X+1]]} starts in ${days(e-D+1)}.`}
+ if(!hb){$('title').textContent=V[2]+' '+MN[V[1]];$('sub').textContent=ys(V[0])+(isG(J)?'  ·  Gregorian'+(J<G0?', calculated':''):'  ·  Julian')}
+ $('note').hidden=!(vw=='g'&&J<G0||early);$('note').textContent=vw=='g'?'The Gregorian calendar began on 15 October 1582. Earlier dates are calculated back.':'The Hillel II calendar counts from sunset on 6 October 3761 B.C. Earlier dates are shown as Julian.';if(!hx)$('cnt').textContent=Z<0?'':`${J-FS[Z]+1} ${HN[FC[Z]]}. Day ${J-FS[Z]+1} of ${FS[Z+1]-FS[Z]}. ${HN[FC[Z+1]]} starts in ${days(FS[Z+1]-J)}.`;
+ const eve=(J-1+.17)*1440;moon(max(.02,min(.98,hx?((J+.75)*25920-MP(X))/765433:(eve-NM[i])/(NM[i+1]-NM[i]))),hx);
+ const md=k=>{const c=cal(k,isG(k));return c[2]+' '+MN[c[1]]};const md2=k=>{const c=vc(k);return WD[wd(k)].slice(0,3)+' '+c[2]+' '+MN[c[1]]},fu=nmp(i,true);const both=!hb,ff=both?k=>big10(xf(k)):k=>xf(k),fs=ff(J).map(fname);const rows=[...(fs.length?[['Holiday',fs.join('<br>'),'']]:[]),['This Hebrew day runs','Sunset '+md(J-1)+' to sunset '+md(J)],['Julian date',hb?pr(J):ds(J)],['Gregorian date',hb?pr(J,1):ds(J,1),gapText(J)+(J<G0?'. Calculated: not in use until 15 October 1582':''),J<G0],['Astronomical Julian Day number',J.toLocaleString('en-US')],...(!both?[]:[['Hebrew date, Hillel II',fds(J)||'Before its year 1',J<1852182&&fds(J)?'Extended back from about A.D. 359':'']]),
+ ['Day of the week',WD[wd(J)],'From sunset on '+WD[wd(J-1)]+' to sunset on '+WD[wd(J)]],
+ ...(hx?[['New Moon for this month (molad)',false,0],['Full Moon for this month',true,0],['Next New Moon (molad)',false,1]].map(([t,f,n])=>{const e=hmp(X+n,f);return[t,ds(e.J,e.J>=G0)+', '+e.h,f?'By the formula: half a month after the molad':'By the formula, in Jerusalem time by the sun']}):[['Latest New Moon',ds(p.J,p.J>=G0)+', '+p.h,jt(NM[i])+(NM[i]<CATALOG?'. Calculated: earlier than NASA’s catalog':'')],['Full Moon after it',ds(fu.J,fu.J>=G0)+', '+fu.h,jt(FT(i))],['Next New Moon',ds(nx.J,nx.J>=G0)+', '+nx.h,jt(NM[i+1])]])];
+ $('f').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd${r[3]?' class="red"':''}>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</dd></div>`).join('');
+ const a=hx?FS[X]:vj(V[0],V[1],1),b=hx?FS[X+1]-1:(V[1]==12?vj(V[0]+1,1,1):vj(V[0],V[1]+1,1))-1;$('mt').className=$('note').className=vw=='g'&&J<G0?'red':'';$('mt').textContent=hx?HN[FC[X]]+' '+FY[X]:MN[V[1]]+' '+ys(V[0]);$('mr').textContent=hb?'Sunset on '+ds(a-1,a-1>=G0)+' to sunset on '+ds(b,b>=G0)+(J<1852182?'; extended back from about A.D. 359':''):a<FS[0]?'':fds(a)+' to '+fds(min(b,HI));
+ // New and Full Moons in this grid: by Hebrew day in the Hebrew calendars, by date in the others
+ const ph={},pl=[];for(let q=hx?max(0,X-1):max(0,at(max(a,ST[0]))-1),z=hx?X+1:min(N-1,at(b)+1);q<=z;q++)for(const f of[false,true]){const e=hx?hmp(q,f):nmp(q,f),k=hb?e.H:e.J;if(k>=a&&k<=b&&k>=LO&&k<=HI){ph[k]=f?'o':'n';pl.push([k,f,e])}}
+ const cy=vw=='g'&&a>=G0&&V[0]<=HOLY.last?hlist(V[0],a,b,[]):[];let h=WD.map(w=>`<b>${w.slice(0,3)}</b>`).join('');for(let k=a;k<=b;k++){const ct=cy.filter(x=>x.J==k);const c=vc(k),q=fat(k),big=hx?k-a+1:c[2],c0=vc(k-1),sm=k>HI?'':hb?c0[2]+'/'+c[2]+(k==a||c0[1]!=c[1]?'<br>'+MN[c[1]].slice(0,3):''):q<0?'':k-FS[q]+1+' '+HS[FC[q]];h+=`<button data-j="${k}" ${k==a?`style="grid-column:${wd(k)+1}"`:''} aria-pressed="${k==J}" ${k<LO||k>HI?'disabled':''} class="${vw=='g'&&k<G0?'red ':''}${fcls(ff(k),both)}" aria-label="${ph[k]?ph[k]=='o'?'Full Moon, ':'New Moon, ':''}${[...ff(k).map(fname),...ct.map(x=>x.n)].join(', ')} ${fds(k)}, ${ds(k,isG(k))}">${ph[k]?`<u class="${ph[k]}"></u>`:''}<span>${big}</span><small>${sm}</small>${both?'':flab(ff(k))}${tags(both2(ct))}</button>`}
+ $('g').innerHTML=h;
+ // feasts under the grid: one line each, at the first day shown
+ const seenF={},fl=[];for(let k=max(a,LO);k<=min(b,HI);k++)for(const f of ff(k))if(!seenF[f[0]]){seenF[f[0]]=1;fl.push([k,f])}
+ $('fl').innerHTML=(cy.length?'<h3>Greek and US holidays</h3>'+cy.map(x=>`<button data-j="${x.J}"><b>${x.n}${x.note?`<br><small>${x.note}</small>`:''}</b><span>${WD[wd(x.J)].slice(0,3)} ${x.J-a+1} ${MN[V[1]]} ${tags(x)}</span></button>`).join(''):'')+(pl.length?'<h3>'+(hx?'New and Full Moon, by the formula':'Moon phases')+'</h3>'+pl.map(([k,f,e])=>`<button data-j="${k}"><b><u class="${f?'o':'n'}"></u>${f?'Full Moon':'New Moon'}</b><span>${md2(e.J)}, ${e.h}</span></button>`).join(''):'')+(fl.length?'<h3>'+(both?'<i></i>Feasts, Hillel II dates':'Holidays, Hillel II dates')+'</h3>'+(both?'':'<p class="fk"><i></i>Feast <i class="q"></i>Fast day <span>Tap a holiday to read about it.</span></p>')+fl.map(([k,f])=>`<button data-j="${k}" data-f="1">${FN[f[0]]}${f[2]>1?', day '+f[2]:''}<span>${fds(k).replace(/ \d+$/,'')} · ${WD[wd(k)].slice(0,3)} ${hb?pr(k,isG(k)).replace(/ (A\.D\. \d+|\d+ B\.C\.)$/,''):vc(k)[2]+' '+MN[vc(k)[1]]}</span></button>`).join(''):'');$('d-').disabled=J<=LO;$('d+').disabled=J>=HI;const T=today();$('tn').hidden=J!=T;if(J==T)$('tn').textContent=fds(J+1)+' begins at sunset today.';nextH(J==T&&!both);$('today').setAttribute('aria-pressed',J==T);$('g').querySelector(`[data-j="${T}"]`)?.classList.add('t');seen=T}
+// step months (k) or years (n) in the Hillel II calendar
+const hil=(k,n)=>{const x=fat(J),c=FC[x],y=(FY[x]+n)*16,s=n?FM.get(y+c)??FM.get(y+(c==12?14:12)):FS[x+k];if(s===undefined)return show(n?J+365*n:FS[0]-1);show(min(s+J-FS[x],FS[fat(s)+1]-1))};
+const month=k=>{vw=='x'?hil(k,0):civil(k)};
+const year=k=>{vw=='x'?hil(0,k):civil(12*k)};
+function today(){const d=new Date();return jdn(d.getFullYear(),d.getMonth()+1,d.getDate(),1)}
+function go(t,back){if(t!=tab&&!back)history.pushState({t},'');tab=t;$('v-moon').hidden=t!='moon';for(const k of['day','find','hol','notes']){$('v-'+k).hidden=k!=t;k==(t=='moon'?'day':t)?$('t-'+k).setAttribute('aria-current','page'):$('t-'+k).removeAttribute('aria-current')}if(t=='hol')hol();if(t=='moon')moonMonth();scrollTo(0,0)}
+// ---------- search ----------
+const opt=(a)=>'<option value="">Any</option>'+a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const mons=MN.slice(1).map((m,i)=>[i+1,m]),hm=HN.slice(1).map((m,i)=>[i+1,i==11?'Adar (12-month year)':m]).concat([['a','Any Adar']]);
+const SETS=[['Hebrew date, Hillel II',[['hd','Day'],['hm','Month',hm],['hy','Year']],'','hera'],['Julian or Gregorian date',[['cd','Day'],['cm','Month',mons],['cy','Year']],'cal','era'],['New Moon or Full Moon date',[['nd','Day'],['nm','Month',mons],['ny','Year']],'phase','nera'],['Other fields',[['jn','Julian Day no.'],['wd','Weekday',WD.map((w,i)=>[i,w])],['nt','Moon phase time'],['fe','Feast, first day',FEASTS]]]];
+// two-button pickers: the first value listed is the starting one
+const PICK={phase:['n','f','b'],hera:['ad','bc','am'],hcal:['x'],cal:['j','g'],era:['ad','bc'],nera:['ad','bc'],hera2:['ad','bc'],era2:['ad','bc'],nera2:['ad','bc']},pv={};
+const seg=(id,cls,l,o)=>`<div class="seg ${cls}" role="group" aria-label="${l}">${o.map(([v,t])=>`<button type="button" data-p="${id}" data-v="${v}">${t}</button>`).join('')}</div>`;
+const ERA=[['bc','B.C.'],['ad','A.D.']];
+function pick(id,v){pv[id]=PICK[id].includes(v)?v:PICK[id][0];for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',pv[b.dataset.p]==b.dataset.v)}
+// year ranges: a button under each year box opens a second box for the end year
+const YI={hera:'hy',era:'cy',nera:'ny'},rangeBtn=e=>`<button type="button" class="rb" data-r="${e}" aria-expanded="false" aria-controls="r-${e}">${e=='hera'?'Range':'Range of years'}</button>`,rangeRow=e=>`<div class="rr" id="r-${e}" hidden><label>End year<input id="${YI[e]}2" autocomplete="off"></label>${seg(e+'2','','End year, B.C. or A.D.',ERA)}</div>`;
+const openR=e=>!$('r-'+e).hidden;
+function setR(e,on){$('r-'+e).hidden=!on;document.querySelector(`[data-r=${e}]`).setAttribute('aria-expanded',on);if(!on)$(YI[e]+'2').value=''}
+$('sets').innerHTML=SETS.map(([t,f,c,e])=>`<fieldset><legend>${t}</legend>${c?seg(c,'',c=='phase'?'Moon phase to search':'Calendar to search',c=='phase'?[['n','New Moon'],['f','Full Moon'],['b','Both']]:[['j','Julian'],['g','Gregorian']]):''}${f.map(([id,l,o])=>`<label>${l}${o?`<select id="${id}">${opt(o)}</select>`:`<input id="${id}" autocomplete="off">`}</label>`).join('')}${e?rangeBtn(e):''}${e=='hera'?seg(e,'w3','Kind of year',[...ERA,['am','Hebrew']]):e?seg(e,'e','B.C. or A.D.',ERA):''}${e?rangeRow(e):''}</fieldset>`).join('');
+for(const k in PICK)pick(k);
+const IDS=SETS.flatMap(s=>s[1].map(f=>f[0])),LAB={};SETS.forEach(s=>s[1].forEach(f=>LAB[f[0]]=s[0]+', '+f[1].toLowerCase()));
+for(const e in YI){IDS.push(YI[e]+'2');LAB[YI[e]+'2']=LAB[YI[e]].replace('year','end year')}
+// the years of one set as [first, last]: the year box, stretched to the end year when a range is open
+function years(e){const id=YI[e],k=pv[e]=='am'?undefined:e,a=range(id,k),b=openR(e)?range(id+'2',k&&e+'2'):null;return a&&b?[min(a[0],b[0]),max(a[1],b[1])]:a||b}
+function range(id,era){let s=$(id).value.trim().toLowerCase().replace(/[.,]/g,'');if(!s)return null;
+ const m=s.match(/^((?:ad|ce|bc|bce)?\s*\d+\s*(?:ad|bce|bc|ce)?)(?:\s*(?:to|-|–)\s*((?:ad|ce|bc|bce)?\s*\d+\s*(?:ad|bce|bc|ce)?))?$/),bad=()=>{throw Error('Check '+LAB[id]+': “'+$(id).value+'” isn’t a number or a range.')};if(!m)bad();
+ const plain=!/[a-z]/.test(s.replace('to','')),v=(t,inh)=>{const n=+t.match(/\d+/)[0],e=/bc/.test(t)||(inh&&!/ad|ce/.test(t))||(era&&plain&&pv[era]=='bc');if(/[a-z]/.test(t)&&!era)bad();if(era&&!n)throw Error('There is no year 0. Try 1 BC or AD 1.');return e?1-n:n};
+ const b=m[2]?v(m[2]):null,a=v(m[1],m[2]&&/bc/.test(m[2]));return b==null?[a,a]:[min(a,b),max(a,b)]}
+// Gregorian searches start on 15 October 1582. An earlier date is switched to Julian, and back again if the year is changed.
+const BEGAN='The Gregorian calendar began on 15 October 1582.',SWITCHED='Changed to Julian. '+BEGAN;
+let auto=false,ct;
+function checkCal(){clearTimeout(ct);let y=null,d=null;try{y=years('era');d=range('cd')}catch(e){return}
+ const m=+$('cm').value,one=y&&y[0]==1582&&y[1]==1582,early=y?y[1]<1582||one&&m>0&&(m<10||m==10&&d&&d[1]<15):pv.era=='bc';
+ if(early){if(pv.cal=='g'){pick('cal','j');auto=true}}else if(auto){auto=false;pick('cal','g')}
+ const part=pv.cal=='g'&&(y?y[0]<1582||one&&!(m>10||m==10&&d&&d[0]>14):d||m);
+ document.querySelector('[data-p=cal][data-v=g]').classList.toggle('off',!!early);
+ $('cm2').textContent=auto?SWITCHED:'This search starts on 15 October 1582, when the Gregorian calendar began.';$('cm2').hidden=!(auto||part)}
+let hits=[],shown=0,total=0;const CAP=20000;
+let mol=false,PH=new Map(); // mol: use the Hillel II formula's New and Full Moon; PH: the phase found on each day
+function search(){checkCal();const F={};PH.clear();const c=pv.cal,h=pv.hcal;F[h+'d']=range('hd');if(pv.hera=='am')F[h+'y']=years('hera');else F.ey=years('hera');if(F.ey&&F.ey[0]>3000)throw Error('A.D. years stop at 3000. For a Hebrew year such as 5787, tap Hebrew under the year.');F[h+'m']=$('hm').value||null;for(const k of['nd','jn'])F[k]=range(k);F[c+'d']=range('cd');F[c+'y']=years('era');F.ny=years('nera');F[c+'m']=$('cm').value?+$('cm').value:null;
+ F.fe=$('fe').value||null;for(const k of['nm','wd'])F[k]=$(k).value===''?null:+$(k).value;
+ F.nt=$('nt').value.trim()||null;
+ if(F.nt&&!/^\d{1,2}(:\d{0,2})?$/.test(F.nt))throw Error('Type the Moon phase time like 17:46, or just 17 for the hour.');if(F.nt)F.nt=F.nt.includes(':')?F.nt.padStart(F.nt.indexOf(':')==1?F.nt.length+1:0,'0'):F.nt.padStart(2,'0')+':';
+ if(!Object.values(F).some(v=>v!=null))throw Error('Fill in at least one box first.');
+ let a=LO,b=HI;const cut=(x,y)=>{a=max(a,x);b=min(b,y)};if(F.jn)cut(...F.jn);if(F.jy)cut(jdn(F.jy[0],1,1),jdn(F.jy[1],12,31));if(F.gy)cut(jdn(F.gy[0],1,1,1),jdn(F.gy[1],12,31,1));if(F.gy||F.gm||F.gd)a=max(a,G0);if(F.ey)cut(jdn(F.ey[0],1,1)-30,jdn(F.ey[1],12,31));if(F.ny)cut(jdn(F.ny[0],1,1)-40,jdn(F.ny[1],12,31)+75);
+ const ok=(r,v)=>!r||v>=r[0]&&v<=r[1];const fh=F.fe&&pv.hcal=='x',fx=F.xd||F.xm||F.xy||fh,first=l=>l.some(f=>f[0]==F.fe&&!(f[2]>1));if(F.xy){if(F.xy[0]>6762||F.xy[1]<1)b=a-1;else cut(ny(max(1,F.xy[0])),ny(min(6762,F.xy[1])+1)-1)}if(fx)a=max(a,347998);let z=max(0,fat(a));hits=[];total=0;
+ if(a<=b)for(let i=at(a);i<N&&ST[i]<=b;i++){
+  // a Moon phase search finds the date of that New or Full Moon, or the Hebrew day when the formula is used
+  let P=null;if(F.nd||F.nm||F.ny||F.nt){const x=mol?fat(ST[i]):-1;P=[];for(const f of pv.phase=='b'?[false,true]:[pv.phase=='f'])for(const q of x<0?[i,i+1]:[x-1,x,x+1,x+2]){if(q<0)continue;const p=x<0?nmp(q,f):hmp(q,f),c=cal(p.J,p.J>=G0);
+   if(!ok(F.nd,c[2])||F.nm&&F.nm!=c[1]||!ok(F.ny,c[0])||F.nt&&!p.h.startsWith(F.nt))continue;const k=x<0?p.J:p.H;P.push(k);PH.set(k,{f,p,t:x<0?jt(f?FT(q):NM[q]):'by the formula'})}
+  if(!P.length)continue}
+  let s=max(a,ST[i]),e=min(b,ST[i+1]-1);
+  for(let k=s;k<=e;k++){if(P&&!P.includes(k))continue;if(F.wd!=null&&wd(k)!=F.wd||F.ey&&!ok(F.ey,cal(k,k>=G0)[0]))continue;if(fx){while(z+1<FS.length&&FS[z+1]<=k)z++;const n=FC[z];if(!ok(F.xd,k-FS[z]+1)||F.xm&&(F.xm=='a'?n<12:+F.xm!=n)||fh&&!first(xf(k,z)))continue}if(F.jd||F.jm||F.jy){const c=cal(k);if(!ok(F.jd,c[2])||F.jm&&F.jm!=c[1]||!ok(F.jy,c[0]))continue}if(F.gd||F.gm||F.gy){const c=cal(k,1);if(!ok(F.gd,c[2])||F.gm&&F.gm!=c[1]||!ok(F.gy,c[0]))continue}total++;if(hits.length<CAP)hits.push(k)}}
+}
+const phRow=k=>{const{f,p,t}=PH.get(k);return`<button data-j="${k}"><b><u class="${f?'o':'n'}"></u>${ds(p.J,p.J>=G0)}</b><span>${p.h}, ${t}</span><span>${f?'Full Moon':'New Moon'}</span><span>${WD[wd(p.J)]}</span><span class="w">${fds(k)}</span></button>`};
+function more(){const s=hits.slice(shown,shown+50);$('res').insertAdjacentHTML('beforeend',s.map(k=>PH.has(k)?phRow(k):`<button data-j="${k}"><b>${fds(k)||ds(k,k>=G0)}</b><span>${pr(k)} (Julian)</span><span>${WD[wd(k)]}</span><span><span class="${k<G0?'red':''}">${pr(k,1)} (Gregorian${k<G0?', calculated':''})</span><br>JD ${k.toLocaleString('en-US')}</span>${xf(k).map(fname).map(f=>`<span class="w">${f}</span>`).join('')}</button>`).join(''));shown+=s.length;$('more').hidden=shown>=hits.length}
+function run(){$('res').innerHTML='';$('more').hidden=$('copy').hidden=$('see').hidden=true;shown=0;try{search()}catch(e){hits=[];$('sum').textContent=e.message;return false}
+ $('sum').textContent=total?total.toLocaleString('en')+(PH.size?' '+(pv.phase=='b'?'New and Full Moon':pv.phase=='f'?'Full Moon':'New Moon')+(total==1?'':'s')+' found':total==1?' day found':' days found')+(total>CAP?'. Showing the first 20,000; add a year to narrow it.':''):'No days match. Dates run from 4000 B.C. to A.D. 3000.';$('copy').hidden=!total;$('copy').textContent='Copy results';more();return true}
+// plain-language box -> fills the search fields
+const ALT={nisan:1,nissan:1,abib:1,aviv:1,iyar:2,iyyar:2,ziv:2,sivan:3,tammuz:4,tamuz:4,av:5,ab:5,elul:6,tishrei:7,tishri:7,ethanim:7,cheshvan:8,heshvan:8,marcheshvan:8,bul:8,kislev:9,chislev:9,tevet:10,tebeth:10,teveth:10,shevat:11,shvat:11,sebat:11};
+function quick(t){let s=' '+t.toLowerCase().replace(/[.,'’]/g,'').replace(/(\d)(st|nd|rd|th)\b/g,'$1')+' ',o={};const take=(re,f)=>{const m=s.match(re);if(m){s=s.replace(m[0],' ');f(m)}return m};
+ let G=!!take(/\bgregorian\b/,()=>0),JL=!!take(/\bjulian day( number| no)?\b/,()=>{s=s.replace(/\d+/,'jd $&')})?false:!!take(/\bjulian\b/,()=>0),HL=!!take(/\b(hillel|fixed|rabbinic)( ii)?\b/,()=>0),fw=!!take(/\bfull moon\b/,()=>0),nw=!!take(/\bnew moon\b/,()=>0)||fw,mw=!!take(/\bmoon\b/,()=>0),y=null;
+ take(/\bjdn?\s*(\d+)/,m=>o.jn=m[1])||take(/\b(\d{6,7})\b/,m=>o.jn=m[1]);
+ take(/\b(\d+)\s*(bce?)\b/,m=>y=1-m[1])||take(/\b(bce?)\s*(\d+)/,m=>y=1-m[2])||take(/\b(ad|ce)\s*(\d+)/,m=>y=+m[2])||take(/\b(\d+)\s*(ad|ce)\b/,m=>y=+m[1]);const era=y!=null;if(/\b0+\s*(ad|bce?|ce)\b|\b(ad|bce?|ce)\s*0+\b/i.test(t))throw Error('There is no year 0. Try 1 BC or AD 1.');
+ take(/\badar\s*(ii|i)\b/,m=>o.hm=m[1]=="ii"?14:13)||take(/\badar\b/,()=>o.hm='a');
+ for(const[re,id]of[[/\b(second passover|pesach sheni)\b/,'sec'],[/\bfast of gedaliah\b/,'ged'],[/\bfast of( 10)? tevet\b/,'tev'],[/\bfast of esther\b/,'est'],[/\bfast of( 17)? tammuz\b/,'tam'],[/\b(tisha b ?av|tishah b ?av|fast of( 9)? av)\b/,'av'],[/\btu b ?i?shvat\b/,'tub'],[/\blag b ?a?omer\b/,'lag'],[/\bsimc?hat torah\b/,'sim'],[/\b(unleavened bread|unleavened)\b/,'unb'],[/\b(passover|pesach)\b/,'pas'],[/\bfirst ?fruits\b/,'fir'],[/\b(shavuot|shavuoth|pentecost|(feast of )?weeks)\b/,'wee'],[/\b(rosh ha ?shanah?|(feast of )?trumpets)\b/,'tru'],[/\b(yom kippur|(day of )?atonement)\b/,'ato'],[/\b(sukkoth?|succoth?|(feast of )?tabernacles|booths)\b/,'tab'],[/\b(shemini atzeret|eighth day)\b/,'eig'],[/\bc?hann?ukk?ah?\b/,'han'],[/\bpurim\b/,'pur']])if(take(re,()=>o.fe=id))break;
+ s=s.replace(/\bfeast\b/,' ');let wm=0;for(const w of s.match(/[a-z]+/g)||[]){const r=()=>s=s.replace(new RegExp('\\b'+w+'\\b'),' ');if(ALT[w]){o.hm=ALT[w];r();continue}const d=w.length>2?WD.findIndex(x=>x.toLowerCase().startsWith(w)):-1;if(d>=0){o.wd=d;r();continue}const m=w.length>2?MN.findIndex(x=>x&&x.toLowerCase().startsWith(w)):-1;if(m>0){wm=m;r();continue}if(['of','the','in','on','day','year','jd','to'].includes(w)){r();continue}throw Error('I couldn’t read “'+w+'”. Try 14 Nisan AD 33, 1446 BC or JD 2,451,545, or use the Search tab.')}
+ const n=(s.match(/\d+/g)||[]).map(Number);let day=null;
+ if((wm||o.hm)&&n.length&&n[0]<=31)day=n.shift();if(n.length&&y==null){y=n.shift();if(!y)throw Error('There is no year 0. Try 1 BC or AD 1.')}
+ if(n.length||/[^\s-]/.test(s.replace(/\d+/g,'')))throw Error('I couldn’t read all of that. Try the Search tab, which has a box for every field.');
+ if((o.hm||o.fe)&&!wm){if(day)o.hd=day;if(y!=null&&!era&&y>3000){o.hy=y;o.hera='am'}else if(y!=null&&!G&&!JL&&!nw){o.hy=y>0?y:1-y;o.hera=y>0?'ad':'bc'}if(o.hy)y=null}
+ if(HL){if(!o.hm&&!o.hy&&!o.fe)throw Error('Add a Hebrew month, such as Hillel 14 Nisan AD 33.');o.hcal='x'}
+ else if(o.hm||o.hy||o.fe)o.hcal='x';
+ const g=G||!JL&&(vw=='g'||vw!='j'&&y!=null&&(y>1582||y==1582&&(wm>10||wm==10&&day>14))),p=nw?'n':'c';if(!nw)o.cal=g?'g':'j';if(fw)o.phase='f';
+ if(wm){o[p=='n'?'nm':p+'m']=wm;if(day)o[p+'d']=day}if(y!=null){o[p+'y']=y>0?y:1-y;o[nw?'nera':'era']=y>0?'ad':'bc'}
+ if(!Object.keys(o).some(k=>k!='cal'&&k!='phase'))throw Error('Type a date, such as 14 Nisan AD 33, 1446 BC or JD 2,451,545.');return o}
+// after a search the Calendar page moves to the month of the first match
+function toCal(k){show(k);go('day');$('g').closest('section').scrollIntoView({block:'nearest'})}
+function follow(){show(hits[0]);if(total>1){$('see').textContent='Show '+$('mt').textContent.trim()+' on the Calendar page';$('see').hidden=false}}
+// use the calendar that was searched; with both or neither filled in, keep the one already chosen
+function notice(){if(auto){for(const k of['cn','note']){$(k).textContent=SWITCHED;$(k).hidden=false}$('note').className='red'}}
+const clearRes=()=>{$('sum').textContent='';$('res').innerHTML='';$('more').hidden=$('copy').hidden=$('see').hidden=true};
+function match(){const f=a=>a.some(k=>$(k).value.trim()),h=f(['hd','hm','hy','hy2','fe']),c=f(['cd','cm','cy','cy2']);if(h!=c)setCal(h?pv.hcal:pv.cal);else if(!h&&PH.size&&vw=='x')setCal(hits[0]>=G0?'g':'j')}
+// ---------- events ----------
+for(const k of['day','find','hol','notes'])$('t-'+k).onclick=()=>go(k);
+$('d-').onclick=()=>show(J-1);$('d+').onclick=()=>show(J+1);$('m-').onclick=()=>month(-1);$('m+').onclick=()=>month(1);$('y-').onclick=()=>year(-1);$('y+').onclick=()=>year(1);$('today').onclick=()=>show(today());
+// app brought back on a later date: follow today if today was showing, otherwise just refresh the marks
+let seen0=today();const wake=()=>{if(!document.hidden&&today()!=seen){hWake();if(tab=='moon'){if(mmJ==seen0)mmJ=today();moonMonth()}seen0=today();show(J==seen?today():J);widget()}};
+document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);setInterval(wake,30000);
+$('loc').onchange=()=>{$('err').hidden=true;$('gp').hidden=$('loc').value!='gps';setLoc($('loc').value)};
+$('gu').onclick=locate;$('gt').onclick=()=>typeIt($('gf').hidden);
+$('gf').onsubmit=e=>{e.preventDefault();const a=readCoord($('glat').value,90,'s'),b=readCoord($('glon').value,180,'w');if(isNaN(a)||isNaN(b))return gsay('Type the latitude like 37.9 N and the longitude like 23.7 E.');setPlace(a,b)};
+$('pick').onclick=e=>{const b=e.target.closest('[data-c]');if(b){setCal(b.dataset.c);show(J)}};
+$('g').onclick=e=>{const b=e.target.closest('[data-j]');if(b){const k=+b.dataset.j;show(k);$('g').querySelector('[aria-pressed=true]').focus({preventScroll:true});if(vw=='x')fOpen(k)}};
+$('nh').onclick=e=>{const k=+e.target.dataset.j;show(k);fOpen(k)};
+$('fl').onclick=e=>{const b=e.target.closest('[data-j]');if(b){show(+b.dataset.j);if(b.dataset.f&&vw=='x')fOpen(+b.dataset.j)}};
+$('res').onclick=e=>{const b=e.target.closest('[data-j]');if(b)toCal(+b.dataset.j)};
+$('form').onsubmit=e=>{e.preventDefault();mol=false;pick('hcal','x');if(run()&&total){match();follow();if(total==1){toCal(hits[0]);return notice()}}$('sum').scrollIntoView({block:'start'});scrollBy(0,-70)};
+$('sets').onclick=e=>{const q=e.target.closest('[data-r]');if(q){const x=q.dataset.r,on=!openR(x);setR(x,on);if(on)$(YI[x]+'2').focus();checkCal();return}
+ const b=e.target.closest('[data-p]');if(!b)return;const {p,v}=b.dataset,y=YI[p]?$(YI[p]):p.endsWith('2')?$(YI[p.slice(0,-1)]+'2'):null;if(y)y.value=y.value.replace(/\b[ab]\.?[dc]\.?e?\b\.?|\bce\b/gi,'').trim();if(p=='cal')auto=false;pick(p,v);if(YI[p]&&v!='am')pick(p+'2',v);if(p=='hera')document.querySelector('#r-hera .seg').hidden=v=='am';if(p=='cal'||p=='era'||p=='era2')checkCal()};
+// wait a moment, so the message never moves the Search button while it is being pressed
+$('sets').addEventListener('change',()=>{clearTimeout(ct);ct=setTimeout(checkCal,250)});
+for(const[i,p]of[['hy','hera'],['cy','era'],['ny','nera'],['hy2','hera2'],['cy2','era2'],['ny2','nera2']])$(i).onchange=e=>{const t=e.target.value.toLowerCase().replace(/\./g,''),b=/bc/.test(t),a=/ad|\bce/.test(t);if(a!=b)pick(p,b?'bc':'ad')};
+$('clear').onclick=()=>{for(const k of IDS)$(k).value='';for(const e in YI)setR(e,false);document.querySelector('#r-hera .seg').hidden=false;mol=false;auto=false;for(const k in PICK)pick(k);checkCal();$('sum').textContent='';$('res').innerHTML='';$('more').hidden=$('copy').hidden=$('see').hidden=true};
+$('more').onclick=more;$('see').onclick=()=>toCal(hits[0]);
+$('copy').onclick=async()=>{const t=PH.size?'Phase\tDate\tTime\tWeekday\tHebrew date\tJulian Day number\n'+hits.map(k=>{const{f,p}=PH.get(k);return[f?'Full Moon':'New Moon',ds(p.J,p.J>=G0),p.h,WD[wd(p.J)],fds(k),p.J].join('\t')}).join('\n'):'Hebrew date, Hillel II\tJulian date\tGregorian date\tJulian Day number\tWeekday\n'+hits.map(k=>[fds(k),pr(k),pr(k,1),k,WD[wd(k)]].join('\t')).join('\n');try{if(navigator.clipboard)await navigator.clipboard.writeText(t);else{const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();const k=document.execCommand('copy');x.remove();if(!k)throw 0}$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was blocked'}};
+$('quick').onsubmit=e=>{e.preventDefault();$('err').hidden=true;try{const o=quick($('q').value);for(const k of IDS)$(k).value=o[k]??'';for(const e in YI)setR(e,false);auto=false;for(const k in PICK)pick(k,o[k]);const hq=o.hm||o.hd||o.hy||o.fe;mol=!hq&&vw=='x'||o.hcal=='x';run();if(auto&&vw=='g')setCal('j');if(total==1){show(hits[0]);notice()}else{if(total)follow();go('find');$('sum').scrollIntoView();scrollBy(0,-70)}}catch(x){$('err').textContent=x.message;$('err').hidden=false}};
+// ---------- holidays, fasts and saints ----------
+const HO=window.HOLY,hs={y:0,m:0,sm:0,v:'list',c:'o',s:'day',x:''},esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nowJ=()=>{const d=new Date();return HO.jd(d.getFullYear(),d.getMonth()+1,d.getDate())};
+const FT0={F:['x','Fast day: one full meal, no meat'],a:['r','No meat']},ico=t=>`<svg aria-hidden="true"><use href="#i-${t=='F'?'n':t}"/></svg>`;
+const SL=Object.entries(window.SAINTS).flatMap(([m,t])=>t.trim().split('\n').map(l=>{const[d,src,p,n,w,x]=l.split('|');return{m:+m,d:+d,src,p,n,w,x,f:(p?p+' ':'')+n}}));
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),SK=SL.map(s=>plain(s.f+' '+s.w+' '+s.d+' '+MN[s.m]+' '+s.x+' '+(s.f+' '+s.w+' '+s.x).replace(/St /g,'')));
+const TAG={c:'Catholic',b:'Orthodox and Catholic',o:'From other Orthodox sources'};
+const story=(s,day)=>`<details class="st"><summary>${esc(s.f)}<small>${esc(s.w)}${day?' · '+s.d+' '+MN[s.m]:''}${TAG[s.src]?' · '+TAG[s.src]:''}</small></summary><p>${esc(s.x)}</p></details>`;
+const saintsOf=(J,old)=>{const o=CC.cd(J,old),c=HO.md(J),is=(s,a)=>s.m==a[1]&&s.d==a[2];return{o,c,l:[...SL.filter(s=>s.src!='c'&&is(s,o)),...SL.filter(s=>s.src=='c'&&is(s,c))]}};
+function hYear(y,quiet){const ok=Number.isInteger(y)&&y>=HO.first&&y<=HO.last;$('h-err').hidden=ok;if(!ok){$('h-err').textContent='Type a year from '+HO.first+' to '+HO.last+'.';return}hs.y=y;$('h-y').value=y;$('h-').disabled=y==HO.first;$('h+').disabled=y==HO.last;if(!quiet)hol()}
+const CR='<svg class="cr" aria-hidden="true"><use href="#i-c"/></svg>',tags=v=>v&&(v.g||v.u)?`<span class="tgs">${v.g?`<span class="tg g${v.g}" aria-label="Greece">GR</span>`:''}${v.u?`<span class="tg u${v.u}" aria-label="USA">US</span>`:''}</span>`:'';
+const both2=l=>l.length?{g:min(...l.map(v=>v.g||9))%9,u:min(...l.map(v=>v.u||9))%9}:null; // the labels of one day: a day off counts before a well-known day
+// everything on the days a to b, once each: religious holidays of the church(es) in cs, then Greek and US ones
+function hlist(y,a,b,cs){const o=[],V=HO.civil(y);for(const r of HO.year(y).rows)for(const J of new Set(cs.flatMap(c=>r[c])))if(J>=a&&J<=b){const v=V.find(v=>v.r==r.n&&v.J==J);o.push({J,n:r.n+(r.cn?', '+(r.o.includes(J)&&cs.includes('o')?r.on:r.cn):''),rel:1,c:r.c.includes(J),o:r.o.includes(J),g:v?.g||0,u:v?.u||0,note:v?.note||'',r:r.n})}
+ for(const v of V)if(v.J>=a&&v.J<=b&&!o.some(x=>x.rel&&x.J==v.J&&x.r==v.r))o.push({...v,rel:v.r?1:0});return o.sort((p,q)=>p.J-q.J||q.rel-p.rel)}
+// ---------- the Orthodox calendar, from the owner's Orthodox Church Services app: church.js ----------
+const CC=window.CHURCH,isO=()=>hs.c!='c',oldC=()=>hs.c=='j',nd=n=>n+(n==1?' day':' days'),hebD=J=>xf(J).filter(f=>f[0]!='rho'),odt=J=>{const c=CC.cd(J,true);return c[2]+' '+MN[c[1]]};
+const FNOTE='<p class="hn" style="margin-top:22px">The fasts follow the stricter order kept in Greece. Customs differ from place to place. Ask your priest, and your doctor if you have a health problem.</p>';
+function oGrid(){const old=oldC(),y=hs.y,M=hs.m,a=HO.jd(y,M,1),b=M==12?HO.jd(y+1,1,1):HO.jd(y,M+1,1),now=nowJ(),ML=hlist(y,a,b-1,['o']);
+ let t='<i></i>'.repeat((HO.wd(a)+6)%7),L='';
+ for(let J=a;J<b;J++){const f=CC.fast(J,old)[0],pc=CC.pics(J,old),cv=ML.filter(x=>x.J==J&&(x.g||x.u)),ti=CC.titles(J,old),hb=hebD(J);
+  t+=`<button class="oc${CC.isRed(J,old)?' rd':''}${f?' fq':''}${J==now?' tdy':''}" data-hj="${J}" aria-label="${esc([J-a+1+' '+MN[M],...ti,...cv.map(x=>x.n+(x.g?', Greece':'')+(x.u?', USA':'')),...hb.map(f=>FN[f[0]]),CC.FT[f]].join(', '))}"><b>${J-a+1}</b>${old?`<small>${CC.cd(J,1)[2]}</small>`:''}${CC.pic(pc[0],28)}${CC.fIcon(f,19)}${tags(both2(cv))}${hb.length?'<i class="hbd"></i>':''}</button>`;
+  // the pictures of the month, with the Greek and US labels of the same feast, then the other holidays
+  const same=x=>!old&&x.rel&&pc.length;for(const k of pc)L+=`<button class="fel" data-hj="${J}">${CC.pic(k,34)}<span><b>${CC.name(k,J)}</b><small>${WD[HO.wd(J)]} ${J-a+1} ${MN[M]}</small></span>${k==pc[0]?tags(both2(cv.filter(same))):''}</button>`;
+  for(const x of cv)if(!same(x))L+=`<button class="fel" data-hj="${J}"><span><b>${x.n}</b><small>${WD[HO.wd(J)]} ${J-a+1} ${MN[M]}${x.note?'. '+x.note:''}</small></span>${tags(x)}</button>`}
+ $('h-g').innerHTML=`<div class="wk ow">${[1,2,3,4,5,6,0].map(i=>`<b${i?'':' class="rd"'}>${WD[i].slice(0,2)}</b>`).join('')}${t}</div><p class="hn" style="margin:10px 0 0">Tap a day to see its feast, its fast and its saints.${old?' The small number is the date on the Old Calendar.':''}</p>`;
+ $('h-ml').innerHTML=L;
+ $('h-k').innerHTML=['n','o','f','d'].map(k=>`<li>${CC.fIcon(k,26)}<span>${CC.FT[k]}</span></li>`).join('')+`<li><i class="fqs"></i><span>Fasting day</span></li><li><b class="rn">7</b><span>Sunday or great feast</span></li><li><i class="hbd lg"></i><span>Hebrew holiday (Hillel II)</span></li><li>${tags({g:1,u:1})}<span>Day off in Greece or the USA</span></li><li>${tags({g:2,u:2})}<span>Well-known day, not a general day off</span></li>`;
+ const N=CC.count(y,old);$('h-cb').innerHTML=`<button class="wide" data-hx="year">Feasts and fasts of the year ${y}</button><section class="fcn"><h3>Fasting days in ${y}</h3><button class="fct" data-hx="all"><b>${N.n+N.o+N.f+N.d}</b><span>of the ${N.all} days of the year</span><i>›</i></button>${['n','o','f','d'].map(k=>`<button data-hx="${k}">${CC.fIcon(k,26)}<span>${CC.FT[k]}</span><b>${N[k]}</b><i>›</i></button>`).join('')}<p class="hn">Press a number to see which days they are.</p></section>${FNOTE}`}
+// all the days of one kind of fast (n, o, f, d or all), or the feasts of the year
+function oList(){const x=hs.x,y=hs.y,old=oldC(),now=nowJ(),a=HO.jd(y,1,1),z=HO.jd(y+1,1,1),od=J=>old?` <small class="od">(Old: ${odt(J)})</small>`:'';let h='<button data-hx="">‹ Monthly calendar</button>';
+ if(x=='year'){h+=`<h3>Feasts and fasts ${y}${old?', Old Calendar':''}</h3>`;let ap=false;for(let J=a;J<z;J++){const l=CC.spec(J,old),n=CC.red(J,old);if(n&&!l.some(v=>v[0]==n)&&![39,49].includes(J-HO.easterO(y)))l.push([n]);for(const v of l){if(v[0].startsWith('The fast of the Apostles'))ap=true;h+=`<button class="yl${v[1]=='f'?' ff':v[1]=='s'?' ss':CC.isRed(J,old)?' fe':''}" data-hj="${J}"><small>${WD[HO.wd(J)]} ${HO.md(J)[2]} ${MN[HO.md(J)[1]]}${old?' · Old: '+odt(J):''}</small>${v[0]}</button>`}}
+  h+=ap?'':'<p class="hn" style="margin-top:14px">This year there is no fast of the Apostles, because Pascha is late.</p>'}
+ else{const ms=MN.slice(1).map(()=>[]);for(let J=a;J<z;J++){const f=CC.fast(J,old);if(x=='all'?f[0]:f[0]==x)ms[HO.md(J)[1]-1].push([J,f])}
+  const why=(w,day)=>{w=w.startsWith(day)?w.slice(day.length).replace(/^,? /,''):w;return w?`<small>${w[0].toUpperCase()+w.slice(1)}</small>`:''};
+  h+=`<div class="flh">${x=='all'?'':CC.fIcon(x,38)}<h3>${x=='all'?'All the fasting days':CC.FT[x]}</h3></div><p class="flt">${nd(ms.flat().length)} in ${y}${old?', Old Calendar':''}</p><div class="flj">${ms.map((l,i)=>`<button data-jmp="${i}"${l.length?'':' disabled'}>${MN[i+1].slice(0,3)}<b>${l.length}</b></button>`).join('')}</div>`+
+  ms.map((l,i)=>l.length?`<section class="flm" id="fm${i}"><h3>${MN[i+1]}</h3><p class="hn">${nd(l.length)}</p>${l.map(([J,f])=>{const w=WD[HO.wd(J)];return`<button class="fld${J==now?' tdy':''}" data-hj="${J}"><b>${HO.md(J)[2]}</b><span>${w}${od(J)}${why(f[1],w)}</span>${x=='all'?CC.fIcon(f[0],26):''}</button>`}).join('')}</section>`:'').join('')}
+ $('h-cx').innerHTML=h+FNOTE}
+function hSub(x,back){if(!back){if(x)history.pushState({t:'hol',x},'');else if(history.state?.x)return history.back()}if(x)hs.y0=scrollY;hs.x=x;hol();scrollTo(0,x?0:hs.y0||0)}
+const hday=J=>{const[,m,d]=HO.md(J);return`<button data-hj="${J}">${d} ${MN[m].slice(0,3)}<small>${WD[HO.wd(J)].slice(0,3)}</small></button>`};
+function hol(){if(!hs.y)hYear(HO.md(nowJ())[0],true);if(!hs.m)hs.m=HO.md(nowJ())[1];if(!hs.sm)hs.sm=HO.md(nowJ())[1];for(const[k,v]of[['hv',hs.v],['hc',hs.c],['hs',hs.s]])for(const b of document.querySelectorAll('[data-'+k+']'))b.setAttribute('aria-pressed',b.dataset[k]==v);
+ for(const k of['list','heb','cal','st'])$('h-'+k).hidden=hs.v!=k;$('h-yb').hidden=hs.v=='st';
+ if(hs.v=='list'){const V=HO.civil(hs.y),R=[...HO.year(hs.y).rows.map(r=>({t:r.t,h:()=>{const v=V.find(v=>v.r==r.n),nm=r.n=='Christmas';return`<tr class="k${r.k}${r.c.length&&r.o.length&&r.c.some(J=>r.o.includes(J))?' same':''}"><td>${CR}${r.n}${nm&&v?' '+tags(v):''}${r.no?`<small>${r.no}</small>`:''}${r.cn?`<small>${r.cn} / ${r.on}</small>`:''}${v?.note?`<small>${v.note}</small>`:''}</td><td>${r.c.map(hday).join('')||'–'}</td><td>${r.o.map(hday).join('')||'–'}${v&&!nm?tags(v):''}</td></tr>`}})),
+   ...V.filter(v=>!v.r).map(v=>({t:v.J,h:()=>`<tr class="cv"><td>${v.n}${v.note?`<small>${v.note}</small>`:''}</td><td colspan="2">${hday(v.J)}${tags(v)}</td></tr>`}))];$('h-t').tBodies[0].innerHTML=R.sort((a,b)=>a.t-b.t).map(r=>r.h()).join('')}
+ else if(hs.v=='heb')hHeb();else if(hs.v=='cal'){const x=isO()&&hs.x||'';$('h-cm').hidden=!!x;$('h-cx').hidden=!x;if(x)oList();else hGrid()}else hSaints()}
+function hHeb(){const a=HO.jd(hs.y,1,1),z=HO.jd(hs.y,12,31),M={};for(let J=a;J<=z;J++)for(const f of xf(J))if(f[0]!='rho'&&!(f[2]>1))(M[f[0]]??=[]).push(J);
+ $('h-hp').innerHTML=`<i class="sw"></i>Feast <i class="sw q"></i>Fast day. Each date is the daytime; the holiday begins at sunset the evening before. Tap a date to read about it.`;
+ const bt=J=>`<button data-hb="${J}">${HO.md(J)[2]} ${MN[HO.md(J)[1]].slice(0,3)}<small>${WD[HO.wd(J)].slice(0,3)}</small></button>`;
+ $('h-ht').tBodies[0].innerHTML=Object.entries(M).sort((p,q)=>p[1][0]-q[1][0]).map(([id,v])=>`<tr class="${MAJ.has(id)?'k1':''}"><td><i class="sw${HF[id].k=='fast'?' q':''}"></i>${HF[id].n}${HF[id].d>1?`<small>${HF[id].d} days, from</small>`:''}</td><td>${v.map(bt).join('')}</td></tr>`).join('')}
+function hGrid(){const now=nowJ(),c=hs.c,[ny,nm]=HO.md(now);$('h-m').value=hs.m;$('hm-').disabled=hs.y==HO.first&&hs.m==1;$('hm+').disabled=hs.y==HO.last&&hs.m==12;$('h-now').hidden=hs.y==ny&&hs.m==nm;$('h-c').hidden=c!='c';$('h-cb').innerHTML='';if(c!='c')return oGrid();const H=new Map();for(const r of HO.year(hs.y).rows)for(const J of r[c])H.set(J,[...(H.get(J)||[]),r.n]);
+ const N=HO.count(hs.y,c),dd=nd;
+ $('h-c').textContent=`${hs.y}: ${N.F||0} fast days, and ${N.a||0} more days with no meat`;
+ $('h-k').innerHTML=['F','a'].map(t=>`<li><span class="c ${FT0[t][0]}">${ico(t)}</span><span>${FT0[t][1]}<small>${dd(N[t]||0)} in ${hs.y}</small></span></li>`).join('')+`<li><span class="c">${CR}</span>Religious holiday</li><li><span class="c">${tags({g:1,u:1})}</span>Day off in Greece or the USA</li><li><span class="c">${tags({g:2,u:2})}</span>Well-known day, not a general day off</li>`;
+ const M=hs.m,a=HO.jd(hs.y,M,1),b=M==12?HO.jd(hs.y+1,1,1):HO.jd(hs.y,M+1,1);
+ const ML=hlist(hs.y,a,b-1,[c]);let t='<i></i>'.repeat(HO.wd(a));for(let J=a;J<b;J++){const[f]=HO.fast(J,c),h0=ML.filter(x=>x.J==J),h=h0.length?h0.map(x=>x.n+(x.g?', Greece':'')+(x.u?', USA':'')):null,rel=H.has(J);t+=`<button class="c${f?' '+FT0[f][0]:''}${J==now?' tdy':''}" data-hj="${J}" aria-label="${J-a+1} ${MN[M]}${h?', '+h.join(', '):''}${f?', '+FT0[f][1]:''}">${J-a+1}${f?ico(f):''}${tags(both2(h0))}${rel?CR:''}</button>`}
+ $('h-ml').innerHTML=ML.map(x=>`<li><button data-hj="${x.J}"><span>${x.rel?CR:''}${x.J-a+1} ${MN[M]}, ${x.n}${x.note?`<small>${x.note}</small>`:''}</span>${tags(x)}</button></li>`).join('');
+ $('h-g').innerHTML=`<div class="wk">${WD.map(w=>`<b>${w[0]}</b>`).join('')}${t}</div><p class="hn" style="margin:10px 0 0">Tap a day to see its holiday, its fast and its saints.</p>`}
+function hMonth(n){let m=hs.m+n,y=hs.y;if(m<1){m=12;y--}if(m>12){m=1;y++}if(y<HO.first||y>HO.last)return;hs.m=m;hYear(y)}
+// when the phone's month changes, show the new month
+let hNow=HO.md(nowJ()).slice(0,2).join();function hWake(){const[y,m]=HO.md(nowJ()),k=y+','+m;if(k!=hNow){hNow=k;hs.m=hs.sm=m;hYear(y,tab!='hol')}}
+function hSaints(){const q=plain($('h-q').value.trim()).replace(/\b(st|saint|saints)\b\.?\s*/g,'').replace(/^([a-z]{3,}) (\d+)$/,'$2 $1').split(/\s+/).filter(Boolean),dq=q.length==2&&/^\d+$/.test(q[0]);
+ let l=SL.filter((s,i)=>dq?s.d==+q[0]&&plain(MN[s.m]).startsWith(q[1]):q.every(w=>SK[i].includes(w)));const one=hs.s=='day'&&!q.length;$('h-sb').hidden=!one;$('h-sm').value=hs.sm;if(one)l=l.filter(s=>s.m==hs.sm);if(hs.s=='az')l=l.filter(s=>s.p).sort((a,b)=>a.n.localeCompare(b.n,'en'));
+$('h-n').textContent=(l.length?l.length+(hs.s=='az'?(l.length==1?' entry':' entries'):l.length==1?' saint or feast':' saints and feasts')+'. Tap a name to read the story.':'No saint matches.');
+ let g='';$('h-sl').innerHTML=l.map(s=>{const h=hs.s=='az'?plain(s.n)[0].toUpperCase():s.d+' '+MN[s.m],x=h!=g?`<h3>${h}</h3>`:'';g=h;return x+story(s,hs.s=='az')}).join('')}
+function hOpen(J){const[y,m,d]=HO.md(J),old=hs.v=='cal'&&oldC(),S=saintsOf(J,old),L=hlist(y,J,J,old?['c']:['o','c']),nm=x=>x.n.replace(/ \(Orthodox\)$/,''),ti=CC.titles(J,old).filter(t=>!L.some(x=>nm(x)==t)),l=L.filter(x=>!(ti.length&&x.o&&!x.c&&!x.g&&!x.u)),pc=CC.pics(J,old),hb=hebD(J),jd2=S.o[2]!=d||old,[ct,cw]=HO.fast(J,'c');
+ const oF=(k,t)=>{const[f,w]=CC.fast(J,k);return`<div><dt>${t}</dt><dd class="ofs">${CC.fIcon(f,28)}<span>${CC.FT[f]}${w?`<small>${w}</small>`:''}</span></dd></div>`};
+ $('h-dt').textContent=WD[HO.wd(J)]+' '+d+' '+MN[m]+' '+y;
+ $('h-db').innerHTML=(pc.length?'<div class="pcs">'+pc.map(k=>CC.pic(k,52)).join('')+'</div>':'')+(old?`<p class="fw">Old Calendar: ${S.o[2]} ${MN[S.o[1]]}</p>`:'')+ti.map(t=>`<p class="dti${CC.isRed(J,old)?' rd':''}">${t}</p>`).join('')+
+ (l.length?'<h3>Holidays</h3><ul class="hd">'+l.map(x=>`<li>${x.rel?CR:''}${x.n}${x.rel&&'o'in x&&(old||x.o!=x.c)?x.o&&!old?' (Orthodox)':' (Catholic)':''} ${tags(x)}${x.note?`<small>${x.note}</small>`:''}</li>`).join('')+'</ul>':'')+
+ `<h3>Fast</h3><dl>${oF(old,'Orthodox'+(old?', Old Calendar':''))}<div><dt>Catholic</dt><dd>${ct?`${FT0[ct][1]}<small>${cw}</small>`:'No fast'}</dd></div></dl>`+
+ (hb.length?'<h3>Hebrew holiday</h3>'+hb.map(f=>`<button class="hbi" data-hb="${J}"><i class="hbd lg"></i><span>${fname(f)}<small>Tap to read about it.</small></span></button>`).join(''):'')+
+ `<h3>Saints of the day${jd2&&!old?` <small>(${S.o[2]} ${MN[S.o[1]]} in the old calendar)</small>`:''}</h3>`+(S.l.length?S.l.map(s=>story(s)).join(''):'<p>No saints are listed for this day.</p>');
+ hShow()}
+function hShow(){const D=$('h-d');if(D.open){D.scrollTop=0;return}if(D.showModal)D.showModal();else D.setAttribute('open','');history.pushState({t:tab,d:1},'');D.scrollTop=0}
+const hShut=()=>{const D=$('h-d');if(history.state?.d)return history.back();D.close?D.close():D.removeAttribute('open')};
+$('h-m').innerHTML=MN.slice(1).map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+$('h-sm').innerHTML=$('h-m').innerHTML;$('h-sm').onchange=e=>{hs.sm=+e.target.value;hSaints()};$('hs-').onclick=()=>{hs.sm=(hs.sm+10)%12+1;hSaints()};$('hs+').onclick=()=>{hs.sm=hs.sm%12+1;hSaints()};
+$('h-m').onchange=e=>{hs.m=+e.target.value;hol()};$('hm-').onclick=()=>hMonth(-1);$('hm+').onclick=()=>hMonth(1);
+$('h-f').onsubmit=e=>{e.preventDefault();hYear(+$('h-y').value.trim()||0);$('h-y').blur()};$('h-y').onchange=()=>hYear(+$('h-y').value.trim()||0);$('h-').onclick=()=>hYear(hs.y-1);$('h+').onclick=()=>hYear(hs.y+1);
+$('h-q').oninput=hSaints;$('h-x').onclick=hShut;$('h-d').onclick=e=>{if(e.target==$('h-d'))hShut();const b=e.target.closest('[data-hb]');if(b)fOpen(+b.dataset.hb)};$('h-now').onclick=()=>{const[y,m]=HO.md(nowJ());hs.m=m;hYear(y)};
+$('v-hol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.hj)return hOpen(+D.hj);if(D.hb)return fOpen(+D.hb);if(D.jmp)return $('fm'+D.jmp).scrollIntoView({behavior:'smooth'});if(D.hx!=null)return hSub(D.hx);if(D.hv){hs.v=D.hv;hs.x=''}else if(D.hc){hs.c=D.hc;hs.x=''}else if(D.hs)hs.s=D.hs;else return;hol()});
+// ---------- Moon month: every evening's Moon, from NASA's map of the near side ----------
+const MOONPIC=new Image();MOONPIC.onload=()=>{if(tab=='moon')moonMonth();if(J!=null)moon(...moonF)};MOONPIC.src='moon.jpg';
+let mmJ=null; // a day in the month shown
+// f lit part 0-1, w waxing, south turns the picture over as seen from the southern half of the Earth
+function photo(cv,f,w,south){const s=cv.width,g=cv.getContext('2d'),m=s/2,R=m-1;g.clearRect(0,0,s,s);g.save();if(south){g.translate(s,s);g.rotate(Math.PI)}g.beginPath();g.arc(m,m,R,0,7);g.clip();
+ if(MOONPIC.complete&&MOONPIC.naturalWidth)g.drawImage(MOONPIC,m-R,m-R,2*R,2*R);else{g.fillStyle='#e9e4d6';g.fillRect(0,0,s,s)}
+ // the dark part: half the disc, plus or minus an ellipse; several thin layers make the edge soft
+ const n=7,x0=2*f-1;if(!w){g.translate(s,0);g.scale(-1,1)}
+ for(let i=0;i<n;i++){const x=max(-1,min(1,x0+(i-(n-1)/2)*.028*Math.sqrt(max(0,1-x0*x0)))),e=-x*R;g.beginPath();g.arc(m,m,R+1,Math.PI/2,Math.PI*1.5);
+  g.ellipse(m,m,Math.abs(e),R+1,0,-Math.PI/2,Math.PI/2,e<0);g.closePath();g.fillStyle='rgba(9,17,25,.34)';if(f<.996)g.fill()}
+ g.restore()}
+// the Moon at sunset of day k in the chosen city
+const mmPlace=()=>ASTRO.place(CITIES[loc].lat,CITIES[loc].lon),mmDay=(k,P)=>{const t=ASTRO.sunset(k,P),f=ASTRO.lit(t);return{f,w:ASTRO.lit(t+.04)>f}};
+const mmRange=k=>{const c=cal(k,k>=G0),A=(y,m)=>jdn(y,m,1,jdn(y,m,1,1)>=G0);return[A(c[0],c[1]),(c[1]==12?A(c[0]+1,1):A(c[0],c[1]+1))-1,c]};
+function moonMonth(){if(mmJ==null)mmJ=today();const[a,b,c]=mmRange(mmJ),P=mmPlace(),T=today(),ph={};
+ $('mm-h').textContent=MN[c[1]]+' '+(c[0]>1582?c[0]:ys(c[0]));$('mm-p').textContent='The Moon each evening at sunset, '+CITIES[loc].in+(a<G0?'. Julian dates':'');
+ for(let q=max(0,at(max(a,ST[0]))-1),z=min(N-1,at(min(b,HI))+1);q<=z;q++)for(const f of[false,true]){const e=nmp(q,f);if(e.J>=a&&e.J<=b)ph[e.J]={f,h:e.h}}
+ let h=WD.map(w=>`<b>${w.slice(0,3)}</b>`).join('');const D={};
+ for(let k=a;k<=b;k++){const ok=k>=LO&&k<=HI,p=ph[k],d=ok?D[k]=p?{f:p.f?1:0,w:true}:mmDay(k,P):null,n=cal(k,k>=G0)[2],pc=d?Math.round(d.f*100):0;h+=`<button data-j="${k}" ${k==a?`style="grid-column:${wd(k)+1}"`:''} class="${k==T?'now ':''}${p?'ph':''}" ${ok?'':'disabled'} aria-label="${n} ${MN[c[1]]}, ${pc}% lit${p?', '+(p.f?'Full Moon':'New Moon')+' at '+p.h:''}">${n}<canvas width="128" height="128" aria-hidden="true"></canvas>${d?`<i>${pc}%</i>`:''}${p?`<em>${p.f?'Full':'New'}<br>Moon<small>${p.h}</small></em>`:''}</button>`}
+ $('mm-g').innerHTML=h;const S=CITIES[loc].lat<0;for(const x of $('mm-g').querySelectorAll('button')){const d=D[x.dataset.j];if(d)photo(x.querySelector('canvas'),d.f,d.w,S)}
+ $('mm-').disabled=a<=LO;$('mm+').disabled=b>=HI}
+const mmStep=n=>{const[a,b]=mmRange(mmJ);mmJ=n<0?a-1:b+1;moonMonth()};
+window.openMoonMonth=()=>{mmJ=today();tab=='moon'?moonMonth():go('moon')};
+window.openedByWidget=()=>{window.Capacitor?.Plugins?.MoonWidget?.opened?.().then(x=>{if(x.moon)openMoonMonth();else if(x.hebrew){setCal('x');let k=today();try{if(Date.now()/864e5+2440587.5>ASTRO.sunset(k,mmPlace()))k++}catch(e){}go('day');show(k)}}).catch(()=>{})};
+$('mm-o').onclick=()=>{mmJ=J;go('moon')};$('mm-b').onclick=()=>go('day');$('mm-t').onclick=()=>{mmJ=today();moonMonth()};$('mm-').onclick=()=>mmStep(-1);$('mm+').onclick=()=>mmStep(1);
+$('mm-g').onclick=e=>{const b=e.target.closest('[data-j]');if(b){show(+b.dataset.j);go('day')}};
+history.replaceState({t:'day'},'');addEventListener('popstate',e=>{if($('h-d').open)hShut();else if(tab=='hol'&&hs.x&&e.state?.t=='hol')hSub(e.state.x||'',true);else go(e.state?.t||'day',true)});
+// ---------- start; keep the reader's place across updates ----------
+const start=d=>{let j=d?.J,c=d?.vw;if(!c)try{c=STO().getItem('cclt-cal')}catch(e){}let l=d?.loc;if(!l)try{l=STO().getItem('cclt-loc')}catch(e){}setCal(c);show(j||today());if(l&&l!='jer')setLoc(l.slice(0,3));else widget();if(d?.f){const o=d.f;if(o.hy&&!d.p?.hera)d.p={...d.p,hera:'am'};for(const e in YI)if(o[YI[e]+'2'])setR(e,true);if(d.p)d.p.hcal='x';if(o.xd||o.xm||o.xy){for(const k of'dmy')o['h'+k]=o['x'+k];d.p={...d.p,hcal:'x'}}if(!('cd'in o))for(const c of['j','g'])if(o[c+'d']||o[c+'m']||o[c+'y']){for(const k of'dmy')o['c'+k]=o[c+k];d.p={cal:c};break}
+ for(const k in PICK)pick(k,d.p?.[k]);for(const k of IDS)$(k).value=d.f[k]??'';$('q').value=d.q||'';if(IDS.some(k=>$(k).value))run();if(d.hs)Object.assign(hs,d.hs);if(hs.y)hYear(hs.y,true);go(d.tab||'day')}};
+start();openedByWidget();
+}
+</script><script src="web.js?v=4e41b768"></script></body></html>
