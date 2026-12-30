@@ -51,7 +51,7 @@ nav button[aria-current=page]{color:#fff;border-color:#ffb38f}
 .step{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.step button{background:#12303fcc;border-color:#ffffff70;color:#fff}.step button[aria-pressed=true]{background:#fff;color:#10262f}
 </style>
 <section class="sky"><div class="in">
-<form id="quick"><input id="q" aria-label="Quick search" placeholder="14 Nisan AD 33, or 1446 BC" autocomplete="off"><button class="main">Find</button></form><p id="err" role="alert" hidden></p>
+<form id="quick"><input id="q" aria-label="Quick search" placeholder="14 Nisan AD 27, or 1446 BC" autocomplete="off"><button class="main">Find</button></form><p id="err" role="alert" hidden></p>
 <div class="pick" id="pick" role="group" aria-label="Calendar to show"><button data-c="g">Gregorian</button><button data-c="x">Hebrew <span>(Hillel II)</span></button><button data-c="j">Julian</button></div>
 <div id="lb"><label for="loc">Moon times for</label><select id="loc"><option value="jer">Jerusalem</option><option value="ath">Athens, Greece</option><option value="nyc">New York City</option><option value="lon">London, England</option><option value="gps">My location (GPS)</option></select><div id="gp" hidden><p id="gs" role="status"></p><div class="gb"><button type="button" id="gu">Find me again</button><button type="button" id="gt" aria-expanded="false" aria-controls="gf">Type it instead</button></div><form id="gf" hidden><label>Latitude<input id="glat" autocomplete="off" placeholder="37.9 N"></label><label>Longitude<input id="glon" autocomplete="off" placeholder="23.7 E"></label><button class="main">Use this place</button></form></div></div>
 <p id="cn" role="status" hidden></p>
@@ -408,16 +408,16 @@ function quick(t){let s=' '+t.toLowerCase().replace(/[.,'’]/g,'').replace(/(\d
  take(/\b(\d+)\s*(bce?)\b/,m=>y=1-m[1])||take(/\b(bce?)\s*(\d+)/,m=>y=1-m[2])||take(/\b(ad|ce)\s*(\d+)/,m=>y=+m[2])||take(/\b(\d+)\s*(ad|ce)\b/,m=>y=+m[1]);const era=y!=null;if(/\b0+\s*(ad|bce?|ce)\b|\b(ad|bce?|ce)\s*0+\b/i.test(t))throw Error('There is no year 0. Try 1 BC or AD 1.');
  take(/\badar\s*(ii|i)\b/,m=>o.hm=m[1]=="ii"?14:13)||take(/\badar\b/,()=>o.hm='a');
  for(const[re,id]of[[/\b(second passover|pesach sheni)\b/,'sec'],[/\bfast of gedaliah\b/,'ged'],[/\bfast of( 10)? tevet\b/,'tev'],[/\bfast of esther\b/,'est'],[/\bfast of( 17)? tammuz\b/,'tam'],[/\b(tisha b ?av|tishah b ?av|fast of( 9)? av)\b/,'av'],[/\btu b ?i?shvat\b/,'tub'],[/\blag b ?a?omer\b/,'lag'],[/\bsimc?hat torah\b/,'sim'],[/\b(unleavened bread|unleavened)\b/,'unb'],[/\b(passover|pesach)\b/,'pas'],[/\bfirst ?fruits\b/,'fir'],[/\b(shavuot|shavuoth|pentecost|(feast of )?weeks)\b/,'wee'],[/\b(rosh ha ?shanah?|(feast of )?trumpets)\b/,'tru'],[/\b(yom kippur|(day of )?atonement)\b/,'ato'],[/\b(sukkoth?|succoth?|(feast of )?tabernacles|booths)\b/,'tab'],[/\b(shemini atzeret|eighth day)\b/,'eig'],[/\bc?hann?ukk?ah?\b/,'han'],[/\bpurim\b/,'pur']])if(take(re,()=>o.fe=id))break;
- s=s.replace(/\bfeast\b/,' ');let wm=0;for(const w of s.match(/[a-z]+/g)||[]){const r=()=>s=s.replace(new RegExp('\\b'+w+'\\b'),' ');if(ALT[w]){o.hm=ALT[w];r();continue}const d=w.length>2?WD.findIndex(x=>x.toLowerCase().startsWith(w)):-1;if(d>=0){o.wd=d;r();continue}const m=w.length>2?MN.findIndex(x=>x&&x.toLowerCase().startsWith(w)):-1;if(m>0){wm=m;r();continue}if(['of','the','in','on','day','year','jd','to'].includes(w)){r();continue}throw Error('I couldn’t read “'+w+'”. Try 14 Nisan AD 33, 1446 BC or JD 2,451,545, or use the Search tab.')}
+ s=s.replace(/\bfeast\b/,' ');let wm=0;for(const w of s.match(/[a-z]+/g)||[]){const r=()=>s=s.replace(new RegExp('\\b'+w+'\\b'),' ');if(ALT[w]){o.hm=ALT[w];r();continue}const d=w.length>2?WD.findIndex(x=>x.toLowerCase().startsWith(w)):-1;if(d>=0){o.wd=d;r();continue}const m=w.length>2?MN.findIndex(x=>x&&x.toLowerCase().startsWith(w)):-1;if(m>0){wm=m;r();continue}if(['of','the','in','on','day','year','jd','to'].includes(w)){r();continue}throw Error('I couldn’t read “'+w+'”. Try 14 Nisan AD 27, 1446 BC or JD 2,451,545, or use the Search tab.')}
  const n=(s.match(/\d+/g)||[]).map(Number);let day=null;
  if((wm||o.hm)&&n.length&&n[0]<=31)day=n.shift();if(n.length&&y==null){y=n.shift();if(!y)throw Error('There is no year 0. Try 1 BC or AD 1.')}
  if(n.length||/[^\s-]/.test(s.replace(/\d+/g,'')))throw Error('I couldn’t read all of that. Try the Search tab, which has a box for every field.');
  if((o.hm||o.fe)&&!wm){if(day)o.hd=day;if(y!=null&&!era&&y>3000){o.hy=y;o.hera='am'}else if(y!=null&&!G&&!JL&&!nw){o.hy=y>0?y:1-y;o.hera=y>0?'ad':'bc'}if(o.hy)y=null}
- if(HL){if(!o.hm&&!o.hy&&!o.fe)throw Error('Add a Hebrew month, such as Hillel 14 Nisan AD 33.');o.hcal='x'}
+ if(HL){if(!o.hm&&!o.hy&&!o.fe)throw Error('Add a Hebrew month, such as Hillel 14 Nisan AD 27.');o.hcal='x'}
  else if(o.hm||o.hy||o.fe)o.hcal='x';
  const g=G||!JL&&(vw=='g'||vw!='j'&&y!=null&&(y>1582||y==1582&&(wm>10||wm==10&&day>14))),p=nw?'n':'c';if(!nw)o.cal=g?'g':'j';if(fw)o.phase='f';
  if(wm){o[p=='n'?'nm':p+'m']=wm;if(day)o[p+'d']=day}if(y!=null){o[p+'y']=y>0?y:1-y;o[nw?'nera':'era']=y>0?'ad':'bc'}
- if(!Object.keys(o).some(k=>k!='cal'&&k!='phase'))throw Error('Type a date, such as 14 Nisan AD 33, 1446 BC or JD 2,451,545.');return o}
+ if(!Object.keys(o).some(k=>k!='cal'&&k!='phase'))throw Error('Type a date, such as 14 Nisan AD 27, 1446 BC or JD 2,451,545.');return o}
 // after a search the Calendar page moves to the month of the first match
 function toCal(k){show(k);go('day');$('g').closest('section').scrollIntoView({block:'nearest'})}
 function follow(){show(hits[0]);if(total>1){$('see').textContent='Show '+$('mt').textContent.trim()+' on the Calendar page';$('see').hidden=false}}
