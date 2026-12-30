@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lampstand Bible reader</title>
+<meta name="robots" content="noindex, noai, noimageai"><meta name="description" content="Lampstand: the Bible, the Apocrypha and early Christian writings, with Strong’s numbers, search, highlights and notes.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lampstand"><meta name="theme-color" content="#4b1238"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<script>/* KEPT: the reader chose to keep the app on the device; without that, everything lasts only until the page is closed */var KEPT=(()=>{try{return localStorage.getItem('lampstand.keep')==='1'}catch(e){return false}})();const STO=()=>KEPT?localStorage:sessionStorage;</script>
+<link rel="stylesheet" href="fonts/fonts.css?v=603370b5">
+<style>
+/* Tyrian purple, after the dyed parchment of early Greek gospel books; silver lettering; one colour per shelf */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170a13);--ink:light-dark(#21131c,#efe5ec);--soft:light-dark(#6d5a67,#b39fad);--line:light-dark(#e3d8df,#3d2736);--field:light-dark(#f5eff3,#25131f);
+--tyr:light-dark(#4b1238,#3a0d2b);--silver:#f1e9f0;--act:light-dark(#8a1f5f,#f09cc9);--red:light-dark(#a81f2d,#ff9a94);
+--gold:light-dark(#ffe28a,#6b5210);--rose:light-dark(#ffc9d3,#7a2a3d);--sky:light-dark(#bfe3ff,#1f4d70);--sage:light-dark(#cfeec0,#2f5a2b);--lilac:light-dark(#e2d2ff,#4c3a7c);
+--read:19px;--lead:1.65;--ui:'Alegreya Sans',system-ui,sans-serif;--serif:'Gentium Book Plus',Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--ui);overflow-x:clip}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px}
+input,select,textarea{font-size:17px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;max-width:100%}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+.btn{background:var(--act);color:light-dark(#fff,#2a0a1c);border-radius:6px;padding:8px 18px;font-weight:700}
+.alt{border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-weight:500}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="web.css?v=e34ce33e">
+</head>
+<body>
+<div id="site" role="navigation" aria-label="Website"><a class="h" href="../index.html"><img src="../img/condor.svg" width="36" height="36" alt="Condor"><b>Condor</b></a><a href="../books.html">Books</a><a href="../apps.html" aria-current="true">Apps</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></div>
+<style>
+#bar{position:sticky;top:0;z-index:5;background:var(--tyr);color:var(--silver)}
+#bar .wrap{display:flex;align-items:center;gap:2px;min-height:56px}
+#bar button{display:flex;align-items:center;gap:7px;padding:0 10px;border-radius:6px;min-width:44px;justify-content:center}
+#bar button:hover,#bar [aria-current=page]{background:#ffffff1f}
+#bar :focus-visible{outline-color:#fff}
+#bar svg{width:23px;height:23px;flex:none}
+#ref{font:700 19px var(--serif);margin-inline:auto;overflow:hidden}
+#ref span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){#bar b{display:none}#bar .wrap{padding-inline:6px}#bar button{padding:0 7px}#bar #goStr{display:none}}
+#bar b{font-weight:500}
+</style>
+<header id="bar"><div class="wrap">
+<button id="goLib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M4 4v16M8.5 4v16M13 4v16M16.5 5l4 14.5M3 20.5h18"/></svg><b>Library</b></button>
+<button id="ref" aria-haspopup="dialog"><span id="refT">Lampstand</span></button>
+<button id="goPlay" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500zM15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg><b>Listen</b></button>
+<button id="goSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><b>Search</b></button>
+<button id="goNotes" aria-label="Notes"><svg viewBox="0 0 24 24"><path d="M5 20l1-4.500L16.500 5l3 3L9 18.500zM12 20.500h8"/></svg><b>Notes</b></button>
+<button id="goStr" class="goStr" aria-label="Strong’s numbers"><svg viewBox="0 0 24 24"><path d="M9 4L7 20M17 4l-2 16M4.500 9h16M3.500 15h16"/></svg><b>Strong’s</b></button>
+<button id="goSet" aria-label="Reading settings"><svg viewBox="0 0 24 24"><path d="M2.500 18L8 5l5.500 13M4.500 13.500h7M15 18l3.200-8 3.300 8M16 15.500h4.500"/></svg></button>
+</div></header>
+
+<main>
+<style>
+#library .top{background:var(--tyr);color:var(--silver);padding-block:clamp(18px,3vw,36px) clamp(22px,3vw,40px)}
+#library .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+#library h1{font-size:clamp(32px,5vw,50px)}
+#library .top p{margin:8px 0 0;max-width:52ch;color:#dccbd7}
+#cont{background:var(--silver);color:#4b1238;border-radius:6px;padding:10px 20px;text-align:left;font:700 20px/1.2 var(--serif)}
+#cont small{display:block;font:500 15px var(--ui)}
+#find{width:100%;grid-column:1/-1;background:#fff;color:#21131c;border:0;min-height:50px;font-size:18px}
+#pickBook{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+#kinds{display:flex;flex:1 1 340px;background:#ffffff1f;border-radius:8px;padding:4px}
+#kinds button{flex:1 1 auto;min-height:46px;border-radius:6px;font-weight:700;padding:0 10px;white-space:nowrap}#kinds [aria-pressed=true]{background:#fff;color:#4b1238}
+#mWrap{position:relative;flex:1 1 320px}
+#mBtn{width:100%;min-height:54px;background:#fff;color:#21131c;border-radius:8px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 19px var(--serif);text-align:left}#mBtn svg{width:22px;height:22px;flex:none}
+#menu{position:absolute;z-index:4;inset:calc(100% + 6px) 0 auto;max-height:min(60vh,480px);overflow-y:auto;overscroll-behavior:contain;background:#fff;color:#21131c;border-radius:8px;box-shadow:0 14px 40px #0007;padding:6px}
+#menu button{display:block;width:100%;text-align:left;padding:6px 12px;border-radius:5px;font:18px/1.3 var(--serif)}#menu button:hover,#menu button:focus-visible{background:#f0e4ec;outline-color:#8a1f5f;outline-offset:-2px}
+#library .top #menu p{margin:6px 12px 2px;font:700 15px var(--ui);color:#8a1f5f}#menu hr{border:0;height:4px;background:#21131c;margin:10px 0}
+#library .pick{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.pick label,#verL{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.pick select{background:#fff;color:#21131c;border:0}.pick button{border:1px solid #dccbd7;border-radius:6px;padding:8px 14px;font-weight:500}
+#verL{font:16px var(--ui);color:var(--soft);margin-top:14px}#verL select{color:var(--ink)}#verNo{font:16px/1.45 var(--ui);background:var(--field);border-radius:6px;padding:10px 14px;margin:14px 0 0}
+@media(max-width:560px){#library .top .wrap{grid-template-columns:minmax(0,1fr)}}
+.shelf{padding-top:26px}
+.shelf h2{font-size:24px}.shelf p{margin:3px 0 12px;color:var(--soft);max-width:70ch}
+.row{--h:176px;display:flex;flex-wrap:wrap;align-items:flex-end;padding-inline:6px;background:repeating-linear-gradient(transparent 0 calc(var(--h) - 9px),var(--board) calc(var(--h) - 9px) var(--h));--board:light-dark(#d8c9d2,#432b3b)}
+.sp{height:var(--h);padding:0 1px 9px;display:flex;align-items:flex-end}
+.sp span{display:flex;align-items:center;justify-content:center;width:100%;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font:700 15.500px/1.08 var(--serif);color:#fff;border-radius:2px;padding:15px 0;
+background:linear-gradient(#fff9,#fff9) 0 7px/100% 2px no-repeat,linear-gradient(#fff9,#fff9) 0 calc(100% - 7px)/100% 2px no-repeat,var(--c);transition:translate .15s;box-shadow:inset 3px 0 #0002,inset -2px 0 #fff2}
+.sp:hover span{translate:0 -6px}
+#addBook{align-self:flex-end;margin:0 0 9px 6px;height:120px;border:2px dashed var(--soft);border-radius:4px;padding:0 14px;font-weight:500;color:var(--soft)}
+#none{padding:40px 0}
+#library footer{margin-top:40px;background:var(--field);padding-block:24px 60px;font-size:16px}
+#library footer p{max-width:75ch}
+</style>
+<section id="library">
+<div class="top"><div class="wrap"><div><h1>Lampstand</h1><p>The Bible, the Apocrypha and early Christian writings.</p></div>
+<button id="cont"><small>Continue reading</small><span id="contT">John 1</span></button>
+<div id="pickBook"><div id="kinds" role="group" aria-label="Kind of book"></div>
+<div id="mWrap"><button id="mBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span id="mTxt">Choose a book</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div id="menu" role="menu" aria-label="Books" hidden></div></div></div>
+<input id="find" type="search" placeholder="Find a book, or type a reference like John 3:16" aria-label="Find a book or reference" autocomplete="off"><div class="pick"><label>Bible version <select id="verLib"></select></label><button class="goStr">Look up a Strong’s number</button></div></div></div>
+<div class="wrap" id="shelves"><p class="soft">Loading the shelves…</p></div>
+<div class="wrap keepbox"></div>
+<footer><div class="wrap"><h2 style="font-size:22px">About these texts</h2>
+<p>All the texts supplied here are older English translations, public-domain works or free editions. Unless you choose another version, the Bible, deuterocanon and Orthodox books use the World English Bible, without its footnotes; it prints God’s name as “Yahweh”. Churches differ on which books are scripture, so the shelves describe the books without ranking them.</p>
+<p>The King James Version includes its Apocrypha. The Jewish Publication Society Tanakh of 1917 covers the Hebrew Bible only. The Septuagint is H. B. Swete’s Greek edition, also Old Testament only; some of its chapters and verses are numbered differently from English Bibles, so highlights made there stay with the Greek.</p>
+<p>The Gospels of Mary, Thomas, Philip, Judas and Truth and several others are modern translations by Mark M. Mattison; most of the Nag Hammadi books and the Odes of Solomon are by Samuel Zinner, edited by Mattison. The translators have released them to the public domain. Page numbers and translators’ notes are left out here.</p>
+<p>Digital sources: Swete’s text from <a href="https://github.com/eliranwong/LXX-Swete-1930">LXX-Swete-1930</a> by Eliran Wong and Pasquale Amicarelli, <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL 3</a>, reformatted here; <a href="licenses/septuagint-gpl-3.txt">the licence</a>. Strong’s dictionaries from <a href="https://github.com/openscriptures/strongs">Open Scriptures</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA</a>, reformatted here.</p>
+<p>In the early Christian and devotional books, the numbers in a reference such as “Didache 1:3” count sentences or paragraphs in this app. The same goes for most of the New Testament Apocrypha and the Gnostic writings; the Gospel of Thomas keeps its standard saying numbers. They don’t match printed editions, and in some of these books the paragraph breaks are the app’s own.</p>
+<h2 style="font-size:22px;margin-top:24px">Copyright</h2><p>The design and the program of this app are © 2027 Condor. No rights are claimed in the texts of the books, which stay free under the terms above. The app is given freely. It is not an official app of any Church.</p>
+<h2 style="font-size:22px;margin-top:24px">Privacy</h2><p>The app collects no information. It has no account, no advertisements and no tracking. When you read online, it keeps nothing on your device: your place, your highlights and your notes are forgotten when you close the page. The browser itself may hold temporary files for a while, and the page in its history, as with any website. If you choose to keep the app, all of these stay only on your device, and we never see them.</p>
+<p>The page is kept on GitHub. Like every web host, GitHub sees the internet address of whoever opens it. We do not collect it. Reading aloud uses only a voice that is on your own device.</p></div></footer>
+</section>
+
+<style>
+#reader{padding-block:clamp(20px,4vw,48px) 150px}
+#page{max-width:40rem;margin:auto;font:var(--read)/var(--lead) var(--serif);overflow-wrap:break-word}
+#page.sans{font-family:var(--ui)}
+#page h1{font-size:clamp(34px,6vw,50px);color:light-dark(#4b1238,#f3c5de)}
+#page .t{margin:8px 0 0;font-style:italic;color:var(--soft)}
+#text{margin-top:22px}
+#text p{margin:0 0 .75em}
+#text .l{padding-left:2.4em;text-indent:-1.2em}#text .l2{padding-left:3.6em;text-indent:-1.2em}
+#text .gap{margin-top:.8em}
+#text h3{font:italic 400 1em/1.4 var(--serif);color:var(--soft);margin:1.1em 0 .4em;text-indent:0}
+.v{cursor:pointer;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-block:.08em}
+.v sup{font:700 .62em/1 var(--ui);color:var(--act);margin-right:.3em;text-indent:0}
+.nonum .v sup{display:none}
+.v .r{color:var(--red)}.nored .v .r{color:inherit}
+.gold{background:var(--gold)}.rose{background:var(--rose)}.sky{background:var(--sky)}.sage{background:var(--sage)}.lilac{background:var(--lilac)}
+.v.sel{text-decoration:underline 2px var(--act);text-underline-offset:.22em}
+.v.say{box-shadow:0 0 0 2px var(--act)}
+.nt{display:inline-flex;vertical-align:middle;min-height:0;padding:0 4px;color:var(--act)}.nt svg{width:19px;height:19px;fill:var(--gold)}
+#pn{max-width:40rem;margin:34px auto 0;display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+<section id="reader" hidden><div class="wrap"><article id="page"><h1 id="rh"></h1><p class="t" id="rt"></p><label id="verL">Version <select id="verRead"></select></label><p id="verNo" hidden></p><div id="text"></div></article>
+<nav id="pn" aria-label="Chapters"><button class="alt" id="prev"></button><button class="alt" id="next"></button></nav></div></section>
+
+<style>
+.view{padding-block:28px 150px}.view .wrap{max-width:860px}
+.view h1{font-size:clamp(32px,5vw,44px);margin-bottom:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.ctl [type=search]{flex:1 1 260px}
+.hit{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font:18px/1.5 var(--serif)}
+.hit strong{display:block;font:700 16px var(--ui);color:var(--act)}
+.hit mark{background:var(--gold);color:inherit;border-radius:2px}
+progress{width:100%;height:6px;accent-color:var(--act)}
+.mk{padding:16px 0;border-bottom:1px solid var(--line)}
+.mk .hit{border:0;padding:0}.mk q{quotes:none;border-radius:3px;padding:.08em .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk p{margin:8px 0 0;white-space:pre-wrap}
+.mk div{display:flex;gap:8px;margin-top:6px}.mk div button{padding:0 10px 0 0;color:var(--act);font-weight:500}
+</style>
+<section id="search" class="view" hidden><div class="wrap"><h1>Search</h1><p style="margin:-6px 0 14px">Looking for a Strong’s number? <button class="lk goStr">Open the dictionary</button></p>
+<form class="ctl" id="sf"><input id="q" type="search" placeholder="Words or a reference" aria-label="Search words" autocomplete="off">
+<select id="scope" aria-label="Where to search"></select>
+<select id="how" aria-label="How to match"><option value="all">All the words</option><option value="phrase">Exact phrase</option></select></form>
+<progress id="sp" hidden></progress><p id="ss" class="soft" role="status">Type at least three letters.</p><div id="hits"></div><button class="alt" id="more" hidden>Show more</button></div></section>
+<style>
+.se{padding:20px 0 8px;border-bottom:1px solid var(--line)}.se h2{font-size:20px;color:var(--act)}
+.lem{font:400 clamp(40px,8vw,60px)/1.3 var(--serif);margin:4px 0 0;width:fit-content}.se .soft{margin:0 0 14px;font-size:19px}
+dl{margin:0 0 14px;font:18px/1.55 var(--serif)}dt{font:700 16px var(--ui)}dd{margin:0 0 12px;overflow-wrap:break-word}
+.lk{min-height:0;padding:3px 1px;color:var(--act);text-decoration:underline;font-weight:700}
+</style>
+<section id="strongs" class="view" hidden><div class="wrap"><h1>Strong’s numbers</h1>
+<form class="ctl" id="stf"><input id="sq" type="search" placeholder="H430, G26 or a word like love" aria-label="Strong’s number or word" autocomplete="off" autocapitalize="characters"></form>
+<p id="sSt" class="soft" role="status"></p><div id="sOut"></div>
+<p class="soft" style="margin-top:24px">From James Strong’s dictionaries (1890s), which list each word’s meaning and how the King James Version translates it. Under “In the King James”, X marks an idiom and + a phrase.</p></div></section>
+<section id="notes" class="view" hidden><div class="wrap"><h1>Notes and highlights</h1>
+<div class="ctl"><input id="nq" type="search" placeholder="Filter your notes" aria-label="Filter your notes"><select id="nk" aria-label="Show"><option value="">Everything</option><option value="n">With notes</option><option value="gold">Yellow</option><option value="rose">Pink</option><option value="sky">Blue</option><option value="sage">Green</option><option value="lilac">Purple</option></select>
+<button class="alt" id="ncopy">Copy all</button><button class="alt" id="nsave" hidden>Download</button></div>
+<p class="soft" id="sync"></p><div class="keepbox off"></div><div id="marks"></div></div></section>
+</main>
+
+<style>
+.dock{position:fixed;z-index:6;inset:auto 0 0;background:var(--field);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0002;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.dock .wrap{max-width:760px}
+.dock .r1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dock .r1>strong{font:700 18px var(--serif);flex:1 1 130px}
+.sw{width:44px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--soft)}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--act)}
+#note{width:100%;margin-top:8px;min-height:96px;display:block;resize:vertical}
+#player .r1 button{padding:0 8px;min-width:44px}#player svg{width:26px;height:26px}
+#player select{padding:6px 2px;width:66px}
+@media(max-width:560px){#player .r1{gap:2px}#player .r1>strong{flex:1 1 80px;font-size:16px}#player .r1 button{padding:0 6px}}
+#pmsg{margin:6px 0 0}
+#toast{position:fixed;z-index:20;left:50%;translate:-50%;bottom:96px;background:var(--ink);color:var(--bg);border-radius:6px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:10px;max-width:92vw;min-height:48px}
+#toast button{font-weight:700;padding:0 10px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:86vh;padding:0 22px 22px;overflow:auto}
+dialog::backdrop{background:#1b0412a8}
+dialog header{display:flex;gap:12px;align-items:start;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:18px 0 10px}dialog h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:14px}.grid.w{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.grid button{background:var(--field);border-radius:5px;font-weight:500;padding:2px 6px}.grid [aria-current]{background:var(--tyr);color:var(--silver)}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;align-items:center;padding:7px 0}
+.set [type=checkbox]{width:24px;min-height:24px;accent-color:var(--act);justify-self:end}
+.set [type=range]{padding:0;accent-color:var(--act)}
+.f{display:block;margin-top:12px}.f input,.f textarea{display:block;width:100%;margin-top:4px}
+#up{border:0;padding:8px 0}
+</style>
+<section class="dock" id="sheet" hidden aria-label="Selected verses"><div class="wrap"><div class="r1"><strong id="selR"></strong><span id="sws" style="display:flex;gap:7px"></span></div>
+<div class="r1" style="margin-top:8px"><button class="alt" id="bNote">Note</button><button class="alt" id="bCopy">Copy</button><button class="alt" id="bHear">Listen from here</button><button class="alt" id="bClear" hidden>Clear highlight</button><button class="alt" id="bX" style="margin-left:auto">Close</button></div>
+<div id="nbox" hidden><textarea id="note" aria-label="Your note" placeholder="Write a note"></textarea><div class="r1" style="margin-top:8px"><button class="btn" id="nOk">Save note</button><button class="alt" id="nDel" hidden>Delete note</button></div></div></div></section>
+<section class="dock" id="player" hidden aria-label="Read aloud"><div class="wrap"><div class="r1"><strong id="pr"></strong>
+<button id="pB" aria-label="Previous verse"><svg viewBox="0 0 24 24"><path d="M19 5L9 12l10 7zM5.500 5v14"/></svg></button><button id="pP" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="pI" d="M8 5v14M16 5v14"/></svg></button><button id="pF" aria-label="Next verse"><svg viewBox="0 0 24 24"><path d="M5 5l10 7-10 7zM18.500 5v14"/></svg></button>
+<select id="rate" aria-label="Speed"><option value="0.7">0.7×</option><option value="0.85">0.85×</option><option value="1">1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select><button id="pS" class="alt">Stop</button></div><p id="pmsg" role="status" class="soft" hidden></p></div></section>
+<div id="toast" role="status" hidden><span></span><button hidden>Undo</button></div>
+
+<dialog id="dBook"><header><h2 id="bT"></h2><button class="alt" data-x>Close</button></header><p id="bA" style="margin:0"></p><p id="bS" class="soft" style="margin:6px 0 0"></p><div id="bG" class="grid"></div><div class="ctl" style="margin:16px 0 0"><button class="alt" id="bAll">Choose another book</button><button class="alt" id="bRem" hidden>Remove this book</button></div></dialog>
+<dialog id="dSet"><header><h2>Reading settings</h2><button class="alt" data-x>Close</button></header>
+<label class="set">Text size<input type="range" id="size" min="15" max="32" step="1"></label>
+<label class="set">Line spacing<input type="range" id="lead" min="1.3" max="2.1" step=".05"></label>
+<label class="set">Typeface<select id="face"><option value="">Serif</option><option value="sans">Sans serif</option></select></label>
+<label class="set">Verse numbers<input type="checkbox" id="nums"></label>
+<label class="set">Words of Jesus in red<input type="checkbox" id="redl"></label>
+<h3 style="margin:18px 0 4px;font-size:20px">Listening</h3>
+<label class="set">Voice<select id="voice"></select></label>
+<label class="set">Carry on to the next chapter<input type="checkbox" id="auto"></label></dialog>
+<dialog id="dAdd"><header><h2>Add your own book</h2><button class="alt" data-x>Close</button></header>
+<p style="margin:0">Paste a text or choose a plain text file. A line that starts with “Chapter” begins a new chapter, and each paragraph becomes a verse you can mark. The book is never sent to us. It stays only until you close the page, unless you keep the app on your device.</p>
+<form id="af"><label class="f">Title<input id="aT" required maxlength="80"></label><label class="f">Text file (.txt)<input type="file" id="up" accept=".txt,.md,text/plain"></label><label class="f">Text<textarea id="aX" rows="8" required></textarea></label><p class="soft" id="aI" role="status"></p><button class="btn">Add to my shelf</button></form></dialog>
+<script src="app.js?v=537b6005"></script><script src="web.js?v=f588caec"></script>
+</body>
+</html>
