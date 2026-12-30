@@ -27,19 +27,24 @@ const abc = n => n.replace(/^(\d+)\s+(.*)$/, '$2 $1').replace(/^The\s+/, '');
 const byName = (a, b) => abc(a.name).localeCompare(abc(b.name), 'en', { numeric: true });
 const inKind = k => { const l = books.filter(b => KINDS[k][1].includes(b.sec)); return k === 'bible' ? l : l.sort(byName); };
 const cache = {}, own = {};
-const VERS = { web: ['World English Bible', 'WEB'], kjv: ['King James Version', 'KJV'], jps: ['Jewish Publication Society Tanakh, 1917', 'JPS'], lxx: ['Greek Septuagint (Swete)', 'LXX'] };
-const verOf = b => b.vers?.[prefs.ver] ? prefs.ver : 'web';
-const size = b => verOf(b) === 'web' ? [b.n, b.first || '1'] : b.vers[prefs.ver];
-const verName = b => verOf(b) === 'web' ? b.tr : VERS[prefs.ver][0];
+// In the order the version lists show them
+const VERS = { kjv: ['King James Version', 'KJV'], ylt: ['Young’s Literal Translation, 1898', 'YLT'], asv: ['American Standard Version, 1901', 'ASV'], bsb: ['Berean Standard Bible', 'BSB'], dby: ['Darby Bible, 1890', 'DBY'], dra: ['Douay-Rheims Bible', 'DRA'], jps: ['Jewish Publication Society Tanakh, 1917', 'JPS'], wbs: ['Webster Bible, 1833', 'WBS'], web: ['World English Bible', 'WEB'], grk: ['Ancient Greek, other books', 'GRK'], vam: ['Greek Bible, Vamvas 1850', 'VAM'], byz: ['Greek NT, Byzantine', 'BYZ'], n04: ['Greek NT, Nestle 1904', 'N1904'], ant: ['Greek NT, Patriarchal 1904', 'PATR'], lxx: ['Greek Septuagint (Swete)', 'LXX'], mgr: ['Modern Greek, AI translation', 'AI'] };
+const GREEK = ['lxx', 'ant', 'byz', 'n04', 'grk', 'vam', 'mgr'], MODERN = ['vam', 'mgr'];
+// Each Greek version covers only some books, so a Greek reader gets the other books in Greek too, where there is one
+const verOf = b => b.vers?.[prefs.ver] ? prefs.ver : GREEK.includes(prefs.ver) ? (MODERN.includes(prefs.ver) ? [...MODERN, ...GREEK] : GREEK).find(k => b.vers?.[k]) || 'web' : 'web';
+const size = b => verOf(b) === 'web' ? [b.n, b.first || '1'] : b.vers[verOf(b)];
+const verName = b => verOf(b) === 'web' ? b.tr : VERS[verOf(b)][0];
 const plain = t => t.replace(/‖[^‖]*‖/g, ' ').replace(/[¶{}‹›]/g, '').replace(/\s+/g, ' ').trim();
 const chLabel = (b, i) => b.labels ? b.labels[i] : null;
-const refOf = (b, c, i) => c === '0' ? b.name + ' Prologue' : b.labels ? (b.id === 'T12' ? 'Testament of ' + b.labels[i] : b.name + ' ' + b.labels[i]) : (b.id === 'PS2' ? 'Psalm 151' : (b.id === 'PSA' ? 'Psalm' : b.name) + (b.n > 1 || b.id === 'LJE' ? ' ' + c : ''));
-const verseRef = (b, c, i, v) => { const r = refOf(b, c, i); return r + (/\d$/.test(r) && (b.n > 1 || b.labels || b.id === 'LJE' || b.id === 'PS2') ? ':' : ' ') + v; };
+const refOf = (b, c, i) => c === '0' ? b.name + ' Prologue' : b.labels ? (b.id === 'T12' ? 'Testament of ' + b.labels[i] : b.name + ' ' + b.labels[i]) : (b.id === 'PS2' ? 'Psalm 151' : (b.id === 'PSA' ? 'Psalm' : b.name) + (size(b)[0] > 1 || b.id === 'LJE' ? ' ' + c : ''));
+const verseRef = (b, c, i, v) => { const r = refOf(b, c, i); return r + (/\d$/.test(r) && (size(b)[0] > 1 || b.labels || b.id === 'LJE' || b.id === 'PS2') ? ':' : ' ') + v; };
 
 function load(id) {
   if (own[id]) return Promise.resolve(own[id]);
-  const v = verOf(byId[id]), k = (v === 'web' ? 'text' : v) + '/' + id.toLowerCase() + '.json';
-  return cache[k] ||= fetch(k + '?v=e4729963').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete cache[k]; throw e; });
+  // The three Greek New Testaments share one file per book; some versions have several books to a file
+  const v = verOf(byId[id]), three = ['ant', 'byz', 'n04'].includes(v), low = id.toLowerCase(), pk = byId[id].vers?.[v]?.[2], k = (v === 'web' ? 'text' : three ? 'gnt' : v) + '/' + (pk ?? low) + '.json';
+  const p = cache[k] ||= fetch(k + '?v=d1b71c9f').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).catch(e => { delete cache[k]; throw e; });
+  return three ? p.then(x => x[v]) : pk !== undefined ? p.then(x => x[low]) : p;
 }
 
 // Books people add live in IndexedDB, since they can be large
@@ -120,10 +125,9 @@ function drawShelves() {
     const sec = el('section', 'shelf'), row = el('div', 'row');
     sec.append(el('h2', '', name), el('p', '', about), row);
     list.forEach((b, i) => {
-      const btn = el('button', 'sp'), sp = el('span', '', b.name), h = 128 + [30, 14, 24, 6, 18][(b.name.length + i) % 5], long = b.name.length * 7.7 > h - 30;
-      btn.style.width = Math.min(82, (long ? 58 : 44) + Math.sqrt(b.size) * 1.4) + 'px';
-      sp.style.height = h + 'px'; sp.style.setProperty('--c', cols[i % cols.length]);
-      btn.append(sp); btn.title = b.name; btn.onclick = () => openBook(b); row.append(btn);
+      const btn = el('button', 'sp'), sp = el('span', '', b.name);
+      btn.style.setProperty('--c', cols[i % cols.length]);
+      btn.append(sp); btn.onclick = () => openBook(b); row.append(btn);
     });
     if (s === 'my' && !f) { const a = el('button', '', 'Add a book'); a.id = 'addBook'; a.onclick = () => $('dAdd').showModal(); row.append(a); }
     box.append(sec);
@@ -144,7 +148,10 @@ function drawMenu() {
 for (const k in KINDS) { const b = el('button', '', KINDS[k][0]); b.dataset.k = k; b.onclick = () => { prefs.kind = k; savePrefs(); $('find').value = ''; closeMenu(); drawMenu(); drawShelves(); }; $('kinds').append(b); }
 $('mBtn').onclick = () => { const open = $('menu').hidden; $('menu').hidden = !open; $('mBtn').setAttribute('aria-expanded', String(open)); if (open) { $('menu').scrollTop = 0; $('menu').querySelector('button')?.focus({ preventScroll: true }); } };
 $('menu').onkeydown = e => {
-  const l = [...$('menu').querySelectorAll('button')], i = l.indexOf(document.activeElement); let j = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: l.length - 1 }[e.key];
+  const l = [...$('menu').querySelectorAll('button')], i = l.indexOf(document.activeElement);
+  // Up and down go to the nearest book in the row above or below, left and right to the neighbour
+  const near = d => { const r = l[i] && l[i].getBoundingClientRect(); if (!r) return 0; const c = l.map((x, n) => [x.getBoundingClientRect(), n]).filter(([q]) => d > 0 ? q.top > r.top + 4 : q.top < r.top - 4); if (!c.length) return i; const t = (d > 0 ? Math.min : Math.max)(...c.map(([q]) => q.top)); return c.filter(([q]) => Math.abs(q.top - t) < 4).sort((x, y) => Math.abs(x[0].left - r.left) - Math.abs(y[0].left - r.left))[0][1]; };
+  let j = { ArrowDown: () => near(1), ArrowUp: () => near(-1), ArrowRight: () => i + 1, ArrowLeft: () => i - 1, Home: () => 0, End: () => l.length - 1 }[e.key]?.();
   if (j === undefined && /^[a-z0-9]$/i.test(e.key)) { const hit = x => (prefs.kind === 'bible' && !/\d/.test(e.key) ? x.textContent.replace(/^\d\s/, '') : /\d/.test(e.key) ? x.textContent : abc(x.textContent)).toLowerCase().startsWith(e.key.toLowerCase()); j = l.findIndex((x, n) => n > i && hit(x)); if (j < 0) j = l.findIndex(hit); if (j < 0) return; }
   if (j !== undefined) { e.preventDefault(); l[Math.min(l.length - 1, Math.max(0, j))].focus(); }
 };
@@ -185,8 +192,9 @@ $('find').onkeydown = e => { if (e.key !== 'Enter') return; const r = parseRef(e
 // ---------------------------------------------------------------- reader
 let now = null; // {b, chs, i, ch}
 const sel = new Set();
-// The Septuagint numbers many verses differently, so its marks are kept apart; the English versions share theirs
-const key = v => (now.ver === 'lxx' ? 'LXX_' : '') + now.b.id + '-' + now.ch.c + '-' + v;
+// The Septuagint, the Douay-Rheims and the ancient Greek of the other books number many verses differently, so their marks are kept apart; the other versions share theirs
+const APART = { lxx: 'LXX_', dra: 'DRA_', grk: 'GRK_' };
+const key = v => (APART[now.ver] || '') + now.b.id + '-' + now.ch.c + '-' + v;
 const go = (id, c, v) => { const h = [id.toLowerCase(), c, v].filter(Boolean).join('-'); if (location.hash === '#' + h) route(); else location.hash = h; };
 let turn = 0;
 async function read(id, c, v) {
@@ -201,7 +209,7 @@ async function read(id, c, v) {
 }
 function render() {
   const { b, ch, chs, i } = now, box = $('text'); box.replaceChildren();
-  const r = refOf(b, ch.c, i); $('refT').textContent = r + (now.ver === 'web' ? '' : ' · ' + VERS[now.ver][1]); $('rh').textContent = r; box.lang = now.ver === 'lxx' ? 'grc' : 'en'; $('rt').textContent = ch.t || ''; $('rt').hidden = !ch.t; document.title = r + ' · Lampstand';
+  const r = refOf(b, ch.c, i); $('refT').textContent = r + (now.ver === 'web' ? '' : ' · ' + VERS[now.ver][1]); $('rh').textContent = r; box.lang = MODERN.includes(now.ver) ? 'el' : GREEK.includes(now.ver) ? 'grc' : 'en'; $('rt').textContent = ch.t || ''; $('rt').hidden = !ch.t; document.title = r + ' · Lampstand';
   let block = null; const fresh = (cls, tag = 'p') => { block = el(tag, cls); box.append(block); return block; };
   for (const [id, text] of ch.v) {
     if (!id) { fresh('', 'h3').textContent = text; block = null; continue; }
@@ -214,7 +222,7 @@ function render() {
       if (tok[0] === '‖') { fresh('', 'h3').textContent = tok.slice(1, -1); block = null; continue; }
       if (!block) fresh('');
       const s = el('span', 'v'); s.dataset.v = id;
-      if (firstSeg) { s.tabIndex = 0; if (!b.nv) s.append(el('sup', '', id.replace(/b+$/, ''))); firstSeg = false; }
+      if (firstSeg) { s.tabIndex = 0; if (!b.nv || now.ver === 'grk') s.append(el('sup', '', id.replace(/b+$/, ''))); firstSeg = false; }
       for (const p of tok.split(/([{}‹›])/)) { if (p === '{') red = true; else if (p === '}') red = false; else if (p === '‹') it = true; else if (p === '›') it = false; else if (p) s.append(red || it ? el(it ? 'i' : 'span', red ? 'r' : '', p) : p); }
       block.append(s, ' ');
     }
@@ -282,7 +290,7 @@ function markSay(scroll) {
 function chunks(t, n) { const out = []; let s = ''; for (const w of t.split(/(?<=[.!?;:,])\s+|(?<=\S{40})\s+/)) { if (s && (s + ' ' + w).length > n) { out.push(s); s = w; } else s = s ? s + ' ' + w : w; } if (s) out.push(s); return out.flatMap(x => x.match(new RegExp('[\\s\\S]{1,1900}', 'g'))); }
 function listen(v) {
   if (!now) return;
-  Object.assign(au, { on: true, paused: false, id: now.b.id, b: now.b, lang: now.ver === 'lxx' ? 'el' : 'en', c: now.ch.c, ci: now.i, ch: now.ch, chs: now.chs });
+  Object.assign(au, { on: true, paused: false, id: now.b.id, b: now.b, lang: GREEK.includes(now.ver) ? 'el' : 'en', c: now.ch.c, ci: now.i, ch: now.ch, chs: now.chs });
   au.i = Math.max(0, items().findIndex(x => x[0] === v)); msg(''); $('player').hidden = false; play();
 }
 function silence() { au.tok++; try { synth?.cancel(); } catch { } if (tts?.active()) tts.stop().catch(() => { }); }
@@ -343,7 +351,7 @@ function drawVoices() {
 if (synth) synth.onvoiceschanged = drawVoices;
 
 // ---------------------------------------------------------------- versions
-// The Septuagint joins and splits some psalms, and orders the second half of Jeremiah differently
+// The Septuagint, followed by the Douay-Rheims, joins and splits some psalms; the Septuagint also orders the second half of Jeremiah differently
 const psTo = n => n < 10 ? n : n < 114 ? n - 1 : n < 116 ? 113 : n === 116 ? 114 : n < 147 ? n - 1 : n === 147 ? 146 : n;
 const psFrom = n => n < 10 ? n : n < 113 ? n + 1 : n === 113 ? 114 : n < 116 ? 116 : n < 146 ? n + 1 : n < 148 ? 147 : n;
 const jeTo = n => ({ 46: 26, 47: 29, 48: 31, 49: 30, 50: 27, 51: 28 })[n] ?? (n > 25 && n < 46 ? n + 7 : n);
@@ -352,21 +360,25 @@ function setVer(v, quiet) {
   if (v === prefs.ver) return; const from = now?.ver; prefs.ver = v; savePrefs(); if (au.on) stop(); drawVer(); if (quiet) return;
   if ($('reader').hidden) { if (!$('library').hidden) showLib(); return; }
   if (!now) return; const to = verOf(now.b); let c = +now.ch.c; if (to === from) return drawVer();
-  if (to === 'lxx') c = now.b.id === 'PSA' ? psTo(c) : now.b.id === 'JER' ? jeTo(c) : c; else if (from === 'lxx') c = now.b.id === 'PSA' ? psFrom(c) : now.b.id === 'JER' ? jeFrom(c) : c;
+  if (now.b.id === 'PSA') { if (APART[from]) c = psFrom(c); if (APART[to]) c = psTo(c); } else if (now.b.id === 'JER') { if (from === 'lxx') c = jeFrom(c); if (to === 'lxx') c = jeTo(c); }
+  // Where the Greek divides a book into other chapters, start at its beginning
+  if ((to === 'grk' || from === 'grk') && now.b.vers.grk[0] !== now.b.n) c = size(now.b)[1];
   sel.clear(); go(now.b.id, String(c));
 }
 function drawVer() {
-  const fill = (s, ks, b) => { s.replaceChildren(...ks.map(k => { const o = el('option', '', k === 'web' && b?.sec === 'en' ? 'English (' + b.tr.split(',')[0] + ')' : VERS[k][0]); o.value = k; return o; })); s.value = b ? verOf(b) : prefs.ver; };
+  const fill = (s, ks, b) => { const os = ks.map(k => { const o = el('option', '', k === 'web' && b?.sec === 'en' ? 'English (' + b.tr.split(',')[0] + ')' : VERS[k][0]); o.value = k; return o; }), grp = (t, l) => { const g = el('optgroup'); g.label = t; g.append(...l); return g; }, gr = os.filter(o => GREEK.includes(o.value)), en = os.filter(o => !GREEK.includes(o.value)); s.replaceChildren(...(gr.length ? [grp('English', en), grp('Greek', gr)] : en)); s.value = b ? verOf(b) : prefs.ver; };
   fill($('verLib'), Object.keys(VERS)); if (!now) return;
-  const b = now.b, ks = ['web', ...Object.keys(b.vers || {})]; fill($('verRead'), ks, b); $('verL').hidden = ks.length < 2;
+  const b = now.b, ks = Object.keys(VERS).filter(k => k === 'web' || b.vers?.[k]); fill($('verRead'), ks, b); $('verL').hidden = ks.length < 2;
+  const is = verOf(b), ai = is === 'mgr', gr = GREEK.includes(prefs.ver) && is !== prefs.ver;
   const miss = prefs.ver !== 'web' && !b.vers?.[prefs.ver] && ['ot', 'dc', 'ox', 'nt'].includes(b.sec);
-  $('verNo').hidden = !miss; $('verNo').textContent = !miss ? '' : prefs.ver === 'lxx' && b.id === 'EST' ? 'In the Septuagint, this book is on the shelf as Esther (Greek). This is the World English Bible.' : prefs.ver === 'lxx' && b.id === 'S3Y' ? 'In the Septuagint, this is part of Daniel 3. This is the World English Bible.' : 'The ' + VERS[prefs.ver][0] + ' does not include this book, so this is the World English Bible.';
+  const inDra = prefs.ver === 'dra' && { ESG: 'Esther', LJE: 'Baruch 6', S3Y: 'Daniel 3', SUS: 'Daniel 13', BEL: 'Daniel 14' }[b.id];
+  $('verNo').hidden = !miss && !ai && !gr; $('verNo').textContent = ai ? 'Αυτή η νεοελληνική μετάφραση έγινε με τεχνητή νοημοσύνη (Claude) από τα αγγλικά και δεν έχει ελεγχθεί από άνθρωπο. · AI translation (Claude) from the English' + (b.tr ? ' of ' + b.tr : '') + '. Not checked by a person.' : gr ? (is === 'web' ? 'This book is not in Greek here yet, so this is the English.' : 'The Greek version you chose does not include this book, so this is another one: ' + VERS[is][0] + '.') : !miss ? '' : inDra ? 'In the Douay-Rheims, this is part of ' + inDra + '. This is the World English Bible.' : 'The ' + VERS[prefs.ver][0] + ' does not include this book, so this is the ' + VERS[verOf(b)][0] + '.';
 }
 $('verLib').onchange = $('verRead').onchange = e => setVer(e.target.value);
 
 // ---------------------------------------------------------------- Strong's numbers
 let strongs = null, sIdx = {};
-const loadStrongs = () => strongs ||= fetch('strongs.json?v=e4729963').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => { a.forEach((e, i) => sIdx[e[0]] = i); return a; }).catch(e => { strongs = null; throw e; });
+const loadStrongs = () => strongs ||= fetch('strongs.json?v=d1b71c9f').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => { a.forEach((e, i) => sIdx[e[0]] = i); return a; }).catch(e => { strongs = null; throw e; });
 const bare = s => norm(s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')).replace(/[ʼʻ'\u0591-\u05c7]/g, '').replace(/iy/g, 'i').replace(/uw/g, 'u');
 const linked = (tag, text) => { const p = el(tag); for (const t of text.split(/\b([HG]0*\d+)\b/)) { const m = t.match(/^([HG])0*(\d+)$/); if (m && sIdx[m[1] + m[2]] !== undefined) { const b = el('button', 'lk', m[1] + m[2]); b.type = 'button'; b.onclick = () => location.hash = 'strongs-' + (m[1] + m[2]).toLowerCase(); p.append(b); } else p.append(t); } return p; };
 function entry(e, all) {
@@ -428,7 +440,7 @@ async function search() {
     if (my !== run) return;
   }
   $('sp').hidden = true; const nb = new Set(found.map(f => f.b.id)).size;
-  $('ss').textContent = (found.length ? found.length.toLocaleString('en') + (found.length === 1 ? ' passage in ' : ' passages in ') + nb + (nb === 1 ? ' book.' : ' books.') : 'Nothing found. Try fewer words, or search every book.') + (only ? ' Books that the ' + VERS[prefs.ver][0] + ' lacks were searched in their usual English version.' : '') + (bad ? ' ' + bad + ' books did not load, so the results may be incomplete.' : '');
+  $('ss').textContent = (found.length ? found.length.toLocaleString('en') + (found.length === 1 ? ' passage in ' : ' passages in ') + nb + (nb === 1 ? ' book.' : ' books.') : 'Nothing found. Try fewer words, or search every book.') + (only ? ' Books that the ' + VERS[prefs.ver][0] + ' lacks were searched in another version.' : '') + (bad ? ' ' + bad + ' books did not load, so the results may be incomplete.' : '');
   $('more').hidden = shown >= found.length;
 }
 function more(n) {
@@ -452,8 +464,8 @@ function drawNotes() {
   const box = $('marks'), l = noteList(); box.replaceChildren(); showSync();
   if (!l.length) box.append(el('p', '', live().length ? 'Nothing matches this filter.' : 'Nothing here yet. While you read, tap a verse to highlight it or write a note.'));
   for (const [k, m] of l) {
-    const d = el('article', 'mk'), h = el('button', 'hit'), q = el('q', COL[m.c] ? m.c : '', m.x || ''); h.append(el('strong', '', m.r || k), q); const [id0, c, v] = k.split('-'), gk = id0.startsWith('LXX_'), id = gk ? id0.slice(4) : id0; const to = () => { if (gk) setVer('lxx', 1); else if (byId[id].vers?.lxx && prefs.ver === 'lxx') setVer(m.w || 'web', 1); go(id, c, v); };
-    if (gk) h.lang = 'grc'; h.onclick = () => byId[id] ? to() : toast('That book is no longer on your shelf'); d.append(h);
+    const d = el('article', 'mk'), h = el('button', 'hit'), q = el('q', COL[m.c] ? m.c : '', m.x || ''); h.append(el('strong', '', m.r || k), q); const [id0, c, v] = k.split('-'), ap = Object.keys(APART).find(x => id0.startsWith(APART[x])), id = ap ? id0.slice(4) : id0; const to = () => { if (ap) setVer(ap, 1); else if (APART[verOf(byId[id])]) setVer(m.w || 'web', 1); go(id, c, v); };
+    if (GREEK.includes(m.w)) h.lang = MODERN.includes(m.w) ? 'el' : 'grc'; h.onclick = () => byId[id] ? to() : toast('That book is no longer on your shelf'); d.append(h);
     if (m.n) d.append(el('p', '', m.n));
     const r = el('div'), e = el('button', '', m.n ? 'Edit note' : 'Add note'), x = el('button', '', 'Delete');
     e.onclick = async () => { if (!byId[id]) return toast('That book is no longer on your shelf'); editNote = v; to(); };
@@ -516,7 +528,7 @@ addEventListener('keydown', e => {
 
 async function start(d = {}) {
   applyPrefs();
-  try { const r = await fetch('books.json?v=e4729963'); if (!r.ok) throw 0; books = await r.json(); } catch { $('shelves').replaceChildren(el('p', '', 'The library did not load. Check your connection and reload the page.')); return; }
+  try { const r = await fetch('books.json?v=d1b71c9f'); if (!r.ok) throw 0; books = await r.json(); } catch { $('shelves').replaceChildren(el('p', '', 'The library did not load. Check your connection and reload the page.')); return; }
   for (const b of books) byId[b.id] = b;
   if (KEPT) try { for (const o of await idbDo('readonly', s => s.getAll())) register(o); } catch { }
   if (!byId[last.id]) last = { id: 'JHN', c: '1' };
