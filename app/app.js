@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), DAY=Cal.DAY;
-const S=Object.assign({cal:'new',lang:'both',mon:false,heb:false,size:23,theme:'light',tab:'home',svc:'liturgy',fav:[]},(()=>{try{return JSON.parse(localStorage.getItem('kyr'))||{}}catch(e){return{}}})());
-const save=()=>{try{localStorage.setItem('kyr',JSON.stringify(S))}catch(e){}window.widgetSoonW&&widgetSoonW()};
+var AKK=(()=>{try{return localStorage.getItem('akKeep')==='1'}catch(e){return false}})();const AKS=()=>AKK?localStorage:sessionStorage; // AKK: kept on the device
+const S=Object.assign({cal:'new',lang:'both',mon:false,heb:false,size:23,theme:'light',tab:'home',svc:'liturgy',fav:[]},(()=>{try{return JSON.parse(AKS().getItem('kyr'))||{}}catch(e){return{}}})());
+const save=()=>{try{AKS().setItem('kyr',JSON.stringify(S))}catch(e){}window.widgetSoonW&&widgetSoonW()};
 const now=new Date(); let today=Cal.D(now.getFullYear(),now.getMonth()+1,now.getDate());
 let TS=Cal.firstSunday(today); const MIN=Cal.firstSunday(Cal.D(2026,12,20)), MAX=Cal.D(2027,12,31),LASTS=Cal.firstSunday(Cal.D(2027,12,25));
 TS=Math.min(LASTS,Math.max(MIN,TS));

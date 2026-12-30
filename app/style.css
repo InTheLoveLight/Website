@@ -165,3 +165,5 @@ body.en-only .tc .gr+.en{color:inherit;font-weight:inherit;font-size:1em}
 /* the calendar: the days of the week bold and as large as the numbers */
 .mw span{font:700 20px/1.3 system-ui,Roboto,sans-serif;color:var(--ink)}.mw span.red{color:var(--rub)}
 #main .nav.mon h1{-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;font-size:clamp(20px,6vw,1.25em)}#main .nav.mon button{width:44px;flex:none}
+/* reading online or keeping the app: the box at the end of the first page */
+#keep{margin-top:22px;padding:14px 16px;border:2pt solid var(--ln);border-radius:14px;background:var(--card);font-size:18px;line-height:1.45}#keep p{margin:0 0 10px}#keep p:last-child{margin:10px 0 0}#keep .gr+.en{display:block;margin-top:4px}#keep button .en{margin:0}#keep button{width:100%;margin:0}
