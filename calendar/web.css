@@ -8,3 +8,5 @@
 @media(display-mode:standalone),(display-mode:fullscreen){#site{display:none}}
 #keep{max-width:640px;margin:28px 0 32px;padding:16px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}#keep p{margin:0 0 10px}#keep p:last-child{margin:10px 0 0}#keep button{width:100%}
 #upd{position:fixed;left:16px;right:16px;bottom:calc(16px + var(--sb));z-index:9;max-width:420px;margin:auto}
+/* the Search page: the fields of the chosen calendar stand in the one box */
+.dt{display:contents}
