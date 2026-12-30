@@ -1,0 +1,5 @@
+© 2027 Condor. All rights reserved.
+No scraping, text and data mining, or use for training, testing or improving artificial intelligence without written permission.
+Rights expressly reserved under Article 4(3) of Directive (EU) 2019/790.
+User-Agent: *
+Disallow: /
