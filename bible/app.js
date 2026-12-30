@@ -499,7 +499,7 @@ $('af').onsubmit = async e => {
 
 // ---------------------------------------------------------------- views
 function show(id) {
-  for (const s of ['library', 'reader', 'search', 'notes', 'strongs']) $(s).hidden = s !== id;
+  for (const s of ['library', 'reader', 'search', 'notes', 'strongs', 'condor', 'copyright']) $(s).hidden = s !== id;
   for (const [b, s] of [['goLib', 'library'], ['goSearch', 'search'], ['goNotes', 'notes'], ['goStr', 'strongs']]) s === id ? $(b).setAttribute('aria-current', 'page') : $(b).removeAttribute('aria-current');
   if (id !== 'reader') { sel.clear(); $('sheet').hidden = true; $('player').hidden = !au.on; $('refT').textContent = 'Lampstand'; document.title = 'Lampstand Bible reader'; }
 }
@@ -511,6 +511,7 @@ async function route() {
   if (b) { await read(b.id, c || size(b)[1], v); if (editNote && now && editNote === v) { sel.clear(); sel.add(v); sheet(true); } editNote = null; if (pendingListen && now) listen(); pendingListen = false; }
   else if (h === 'search') { turn++; show('search'); drawScopes(); scrollTo(0, 0); $('q').focus(); }
   else if (id === 'strongs') { turn++; show('strongs'); if (c) $('sq').value = c.toUpperCase(); lookUp(); scrollTo(0, 0); if (!c) $('sq').focus(); }
+  else if (h === 'condor' || h === 'copyright') { turn++; show(h); $('refT').textContent = h === 'condor' ? 'Books by Condor' : 'Copyright'; scrollTo(0, 0); }
   else if (h === 'notes') { turn++; show('notes'); drawNotes(); scrollTo(0, 0); }
   else { showLib(); if (where) scrollTo(0, 0); }
   where = h;
@@ -518,6 +519,7 @@ async function route() {
 $('goLib').onclick = $('bAll').onclick = () => { $('dBook').close(); location.hash = 'library'; }; $('goSearch').onclick = () => location.hash = 'search'; $('goNotes').onclick = () => location.hash = 'notes';
 $('goSet').onclick = () => { drawVoices(); $('dSet').showModal(); }; $('cont').onclick = () => go(last.id, last.c);
 $('ref').onclick = () => { if (!$('reader').hidden && now) openBook(now.b, now.ch.c); else location.hash = 'library'; };
+for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => location.hash = b.dataset.go;
 addEventListener('hashchange', route);
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !$('menu').hidden) { e.preventDefault(); return closeMenu(true); }
