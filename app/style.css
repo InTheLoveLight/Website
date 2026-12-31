@@ -139,9 +139,6 @@ h1.nm{text-align:center;font-size:1.4em;margin:6px 0 18px;hyphens:manual;-webkit
 .cover{display:block;width:min(78%,340px);height:auto;margin:18px auto;border-radius:6px;box-shadow:0 6px 22px #0006}.csub{margin:4px 0 10px;font-style:italic;font-size:1.05em}.cdl dt{font-weight:700;margin-top:16px}.cdl dd{margin:3px 0 0}.cdl .gr,.cdl .en,.col .gr,.col .en{display:block}.cdl .gr+.en,.col .gr+.en{color:var(--soft)}.col{padding-left:1.5em}.col li{margin:12px 0}.col li::marker{color:var(--rub);font-weight:700}
 body.en-only .cdl .en,body.en-only .col .en{color:inherit!important}
 
-/* The shared pages (common.js) reach the edges of the page */
-#common{display:block;margin:0 -16px;overflow:hidden}
-
 /* web version: the edges of the iPhone screen */
 #top{padding-top:calc(4px + env(safe-area-inset-top))}#top[hidden]~main{padding-top:calc(18px + env(safe-area-inset-top))}#bar{padding-bottom:env(safe-area-inset-bottom)}body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}#sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 
