@@ -534,7 +534,7 @@ async function showCommon(name) {
       + 'h1{font-size:min(clamp(2rem,4.6vw,3.1rem),13vw/var(--z))}h2{font-size:min(clamp(1.5rem,3vw,2.1rem),10vw/var(--z))}a[href^=mailto]{font-size:min(1em,6vw/var(--z))}p,li{overflow-wrap:break-word}.net{margin:2rem 0 0}.w{container-type:inline-size}div.book:hover img{box-shadow:none}h3{font-size:min(1.45rem,9vw/var(--z))}'
       // on a very narrow screen, or with large text, the picture goes above the words
       + '@container(max-width:19rem){.book{grid-template-columns:1fr;gap:1rem}.book img{width:8.5rem}.app img{width:6rem}.book b{font-size:min(1.35rem,10.5vw/var(--z))}}'), body);
-    sizeCommon();
+    NEWEST(root, name); sizeCommon();
   } catch { if (t === turn) root.replaceChildren(el('p', '', 'This page did not load. Check your connection and try again.')); }
 }
 // follows the text size of the reading settings

@@ -21,7 +21,7 @@ const check=()=>{fetch('status.json?'+Date.now(),{cache:'no-store'}).then(async 
 if(!get('akSeen'))put('akSeen',Date.now());state();check();document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});addEventListener('online',check);
 
 // Keeping and removing. wipe: takes away the copy, the settings and the Favourites from this browser; a download that was not finished too.
-let KST='';const AKOWN=['kyr','akKeep','akSeen','akDays','akShut','akGone'];
+let KST='';const AKOWN=['kyr','akKeep','akSeen','akDays','akShut','akGone','akList'];
 async function wipe(){try{const g=await navigator.serviceWorker.getRegistration();if(g&&g.scope===new URL('./',location.href).href)await g.unregister();for(const n of await caches.keys())if(n.startsWith('ak-'))await caches.delete(n)}catch(e){}try{AKOWN.forEach(n=>localStorage.removeItem(n))}catch(e){}}
 async function keepIt(){KST='busy';keepbox();try{const g=await navigator.serviceWorker.register('sw.js');await new Promise((yes,no)=>{const w=g.installing||g.waiting||g.active,t=()=>w.state==='activated'?yes():w.state==='redundant'&&no();w.addEventListener('statechange',t);t()});
  await new Promise((yes,no)=>{const m=new MessageChannel();m.port1.onmessage=e=>e.data?yes():no();(g.active||navigator.serviceWorker.controller).postMessage('fill',[m.port2])});

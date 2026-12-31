@@ -409,7 +409,7 @@ $('gf').onsubmit=e=>{e.preventDefault();const a=readCoord($('glat').value,90,'s'
 {const H=$('ab-common'),R=H.attachShadow({mode:'open'}),st=document.createElement('style');st.textContent=COMMON.fonts;document.head.append(st);
 // the letters and the emblem are fetched before they are needed, so that the pages open complete
 setTimeout(()=>{for(const f of['600 20px Cinzel','20px Gentium','700 20px Gentium'])document.fonts?.load(f).catch(()=>{});R.pre=['condor.svg','book-ad27.webp','app-church-services.png','app-calendar.png','app-lampstand.png'].map(f=>{const i=new Image();i.src='common/img/'+f;return i})},600);
-const page=k=>{for(const x of $('ab-s').children)x.setAttribute('aria-pressed',x.dataset.ab==k);$('ab-app').hidden=k!='app';const p=COMMON.pages[k];H.hidden=!p;if(p){R.innerHTML='<style>'+COMMON.css+'</style><div class="pg">'+p+'</div>';if(k=='books'||k=='apps')R.querySelector('.books').insertAdjacentHTML('afterend','<p class="s net" style="margin:1.6rem 0 0">'+(k=='books'?'This opens':'These pages open')+' in your browser, and '+(k=='books'?'it needs':'they need')+' the internet.</p>');for(const a of R.querySelectorAll('a[href^=http]')){a.target='_blank';a.rel='noopener'}}};
+const page=k=>{for(const x of $('ab-s').children)x.setAttribute('aria-pressed',x.dataset.ab==k);$('ab-app').hidden=k!='app';const p=COMMON.pages[k];H.hidden=!p;if(p){R.innerHTML='<style>'+COMMON.css+'</style><div class="pg">'+p+'</div>';if(k=='books'||k=='apps')R.querySelector('.books').insertAdjacentHTML('afterend','<p class="s net" style="margin:1.6rem 0 0">'+(k=='books'?'This opens':'These pages open')+' in your browser, and '+(k=='books'?'it needs':'they need')+' the internet.</p>');for(const a of R.querySelectorAll('a[href^=http]')){a.target='_blank';a.rel='noopener'}NEWEST(R,k)}};
 $('ab-s').onclick=e=>{const b=e.target.closest('[data-ab]');if(b)page(b.dataset.ab)};
 R.onclick=e=>{const k=e.target.closest('a')?.getAttribute('href').match(/^(about|contact|copyright|books|apps)\.html$/)?.[1];if(k){e.preventDefault();page(k);scrollTo(0,0)}}}
 $('pick').onclick=e=>{const b=e.target.closest('[data-c]');if(b){setCal(b.dataset.c);show(J)}};
@@ -540,4 +540,4 @@ const start=d=>{let j=d?.J,c=d?.vw;if(!c)try{c=STO().getItem('cclt-cal')}catch(e
  for(const k in PICK)pick(k,d.p?.[k]);for(const k of IDS)$(k).value=d.f[k]??'';$('q').value=d.q||'';if(IDS.some(k=>$(k).value))run();if(d.hs)Object.assign(hs,d.hs);if(hs.y)hYear(hs.y,true);go(d.tab||'day')}};
 start();openedByWidget();
 }
-</script><script src="web.js?v=4e41b768"></script></body></html>
+</script><script src="newest.js?v=268d2567"></script><script src="web.js?v=4e41b768"></script></body></html>
