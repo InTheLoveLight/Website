@@ -94,7 +94,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 <button id="cont"><small>Continue reading</small><span id="contT">John 1</span></button>
 <div id="pickBook"><div id="kinds" role="group" aria-label="Kind of book"></div>
 <div id="mWrap"><button id="mBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu"><span id="mTxt">Choose a book</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div id="menu" role="menu" aria-label="Books" hidden></div></div></div>
-<input id="find" type="search" placeholder="Find a book, or type a reference like John 3:16" aria-label="Find a book or reference" autocomplete="off"><div class="pick"><label>Bible version <select id="verLib"></select></label><button class="goStr">Look up a Strong’s number</button><button data-go="condor">Books by Condor</button><button data-go="copyright">Copyright</button><button data-go="about">About Condor</button><button data-go="contact">Contact</button></div></div></div>
+<input id="find" type="search" placeholder="Find a book, or type a reference like John 3:16" aria-label="Find a book or reference" autocomplete="off"><div class="pick"><label>Bible version <select id="verLib"></select></label><button class="goStr">Look up a Strong’s number</button><button data-go="books">Books by Condor</button><button data-go="apps">Apps by Condor</button><button data-go="about">About Condor</button><button data-go="contact">Contact</button><button data-go="copyright">Copyright</button></div></div></div>
 <div class="wrap" id="shelves"><p class="soft">Loading the shelves…</p></div>
 <div class="wrap keepbox"></div>
 <footer><div class="wrap"><h2 style="font-size:22px">About these texts</h2>
@@ -113,32 +113,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 <p>The page is kept on GitHub. Like every web host, GitHub sees the internet address of whoever opens it. We do not collect it. Reading aloud uses only a voice that is on your own device.</p></div></footer>
 </section>
 
-<style>
-.about h2{font-size:23px;margin:26px 0 6px}.about p{margin:0 0 12px;max-width:68ch}.about .big{font:700 22px var(--serif);margin:0}
-.about .cover{display:block;width:min(78%,340px);height:auto;margin:6px auto 20px;border-radius:6px;box-shadow:0 6px 22px #0006}
-.about dt{font-weight:700;margin-top:14px}.about dd{margin:3px 0 0;max-width:68ch}.about li{margin:10px 0;max-width:64ch}.about ol{padding-left:1.5em}
-.about .sub{font-style:italic;font-family:var(--serif);font-size:20px}.about .note{color:var(--soft);font-size:16px}
-</style>
-<section id="condor" class="view about" hidden><div class="wrap"><h1>Books by Condor</h1>
-<img class="cover" src="book-ad27.webp" width="720" height="922" loading="lazy" alt="Cover of the book: three crosses on a hill under a full moon">
-<h2>The A.D. 27 Crucifixion</h2><p class="sub">A Forensic Timeline of Yeshua (Jesus) and the Apostolic Era</p><p class="note">The book is coming soon.</p>
-<p>When did the central events of the Gospels really take place? Most of us inherited a timeline and never thought to test it.</p>
-<p>In this book, Condor treats that timeline the way an engineer treats a problem: take it apart, check every piece, and see whether it fits back together. Scripture comes first. It is then compared with ancient Judean law, the Hebrew calendar, Roman records, coins and NASA’s data on the phases of the moon.</p>
-<p>Ten years in the making and written in plain language, it asks readers to set tradition aside for a moment, follow the evidence and judge for themselves.</p>
-<h2>What the book works out</h2><p>The book calculates when the great events of the New Testament took place. For many it gives the exact day. For others, it narrows the time to a few days, a season or, at most, a few years.</p>
-<dl><dt>Before the birth of Jesus</dt><dd>Gabriel’s visit to Zechariah, the conception of John the Baptist, Gabriel’s visit to Mary, the conception of Jesus, and the birth of John.</dd>
-<dt>His birth and childhood</dt><dd>The night of the shepherds, the visit of the wise men, the death of Herod, and the boy Jesus in the Temple.</dd>
-<dt>His ministry</dt><dd>From His baptism and the wedding at Cana to the Transfiguration and the raising of Lazarus.</dd>
-<dt>Passion Week and after</dt><dd>The Last Supper, the trial, the day and the hours of the crucifixion, the resurrection, the Ascension and Pentecost.</dd>
-<dt>The time of the Apostles</dt><dd>From the stoning of Stephen and the conversion of Saul to the destruction of Jerusalem.</dd>
-<dt>Daniel’s seventieth week</dt><dd>Where it begins, what happens in the middle of it, and how it ends.</dd></dl>
-<h2>Seven questions to take to your Bible</h2><p>The free booklet asks these seven questions and answers one of them in full.</p>
-<ol><li>How can a Friday crucifixion and a Sunday resurrection equal three days and three nights?</li><li>How could the women buy spices after the Sabbath, if they had prepared them before it?</li><li>How could Jesus be crucified at the third hour, if He was still before Pilate at the sixth?</li><li>Why do the Gospels use the ordinary word for bread at the Last Supper?</li><li>Why were the disciples told to follow a man carrying a pitcher of water?</li><li>Why is Jesus a babe in a manger, but a young child in a house when the wise men arrive?</li><li>How could thousands leave their fields to follow Jesus without going hungry?</li></ol>
-<p><a href="../ad-27-crucifixion.html" target="_blank" rel="noopener">The book and the booklet on the website</a></p><p class="note">This opens in a new tab, and it needs the internet.</p>
-<p class="note">© 2027 Condor. All rights reserved.</p>
-<h2>More to come</h2><p>Five more books are to come.</p><p class="note">These books are the author’s own research. They are not part of the texts in this Library.</p></div></section>
 
-<!-- About Condor, Contact and Copyright: Condor's shared pages, in the folder "common". Never edit them here; see common/VERSION.txt -->
+<!-- Books by Condor, Apps by Condor, About Condor, Contact and Copyright: Condor's shared pages, in the folder "common". Never edit them here; see common/VERSION.txt -->
 <section id="common" hidden></section>
 
 <style>
@@ -245,6 +221,6 @@ dialog header{display:flex;gap:12px;align-items:start;justify-content:space-betw
 <dialog id="dAdd"><header><h2>Add your own book</h2><button class="alt" data-x>Close</button></header>
 <p style="margin:0">Paste a text or choose a plain text file. A line that starts with “Chapter” begins a new chapter, and each paragraph becomes a verse you can mark. The book is never sent to us. It stays only until you close the page, unless you keep the app on your device.</p>
 <form id="af"><label class="f">Title<input id="aT" required maxlength="80"></label><label class="f">Text file (.txt)<input type="file" id="up" accept=".txt,.md,text/plain"></label><label class="f">Text<textarea id="aX" rows="8" required></textarea></label><p class="soft" id="aI" role="status"></p><button class="btn">Add to my shelf</button></form></dialog>
-<script src="app.js?v=b7802cd2"></script><script src="web.js?v=4865783c"></script>
+<script src="app.js?v=fc9852ce"></script><script src="web.js?v=4865783c"></script>
 </body>
 </html>

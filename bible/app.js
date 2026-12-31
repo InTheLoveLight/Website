@@ -503,13 +503,13 @@ $('af').onsubmit = async e => {
 
 // ---------------------------------------------------------------- views
 function show(id) {
-  for (const s of ['library', 'reader', 'search', 'notes', 'strongs', 'condor', 'common']) $(s).hidden = s !== id;
+  for (const s of ['library', 'reader', 'search', 'notes', 'strongs', 'common']) $(s).hidden = s !== id;
   for (const [b, s] of [['goLib', 'library'], ['goSearch', 'search'], ['goNotes', 'notes'], ['goStr', 'strongs']]) s === id ? $(b).setAttribute('aria-current', 'page') : $(b).removeAttribute('aria-current');
   if (id !== 'reader') { sel.clear(); $('sheet').hidden = true; $('player').hidden = !au.on; $('refT').textContent = 'Lampstand'; document.title = 'Lampstand Bible reader'; }
 }
 function showLib() { turn++; show('library'); closeMenu(); drawMenu(); drawShelves(); drawVer(); const b = byId[last.id] || byId.JHN; $('contT').textContent = refOf(b, last.c, last.c - 1); }
 // The pages that all of Condor's apps share. They are shown as they are, in a shadow root, so that their style and the app's do not mix.
-const COMMON = { about: 'About', contact: 'Contact', copyright: 'Copyright' };
+const COMMON = { books: 'Books', apps: 'Apps', about: 'About', contact: 'Contact', copyright: 'Copyright' };
 let commonCss = null;
 const getText = async f => { const r = await fetch('common/' + f); if (!r.ok) throw 0; return r.text(); };
 async function showCommon(name) {
@@ -521,13 +521,19 @@ async function showCommon(name) {
       commonCss = css; document.head.append(el('style', '', (css.match(/@font-face\{[^}]*\}/g) || []).join('\n').replaceAll('url(fonts/', 'url(common/fonts/')));
     }
     const mains = [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('main')], greek = GREEK.includes(prefs.ver) && mains.find(m => m.lang === 'el'), page = document.adoptNode(greek || mains[0]);
-    page.hidden = false;
+    page.hidden = false; if (greek) $('refT').textContent = { books: 'Βιβλία', apps: 'Ἐφαρμογές' }[name] || COMMON[name];
     for (const i of page.querySelectorAll('img')) i.src = 'common/' + i.getAttribute('src');
     for (const a of page.querySelectorAll('a[href^="https:"]')) { a.target = '_blank'; a.rel = 'noopener'; }
+    // this app needs no link to itself, and the other links need the internet
+    const self = page.querySelector('[data-app=lampstand]'), list = page.querySelector('.books');
+    if (self) { const d = el('div', self.className); d.append(...self.childNodes); d.querySelector('u').replaceWith(el('small', '', greek ? 'Χρησιμοποιεῖτε αὐτὴ τὴν ἐφαρμογή' : 'You are using this app')); self.replaceWith(d); }
+    if (list) list.after(el('p', 's net', greek ? 'Οἱ σύνδεσμοι ἀνοίγουν τὴν ἱστοσελίδα καὶ χρειάζονται ἴντερνετ.' : 'The links open the website and need the internet.'));
     const body = el('div', 'page'); body.append(page);
     root.replaceChildren(el('style', '', css.replace(/@font-face\{[^}]*\}\s*/g, '').replace(/^(:root|html)\{/gm, ':host{').replace(/^body\{/m, '.page{') + '\n:host{display:block;min-height:calc(100vh - 56px);background:#fff}:host([hidden]){display:none}'
       // with large text, a long word gets a little smaller so that it still fits the screen
-      + 'h1{font-size:min(clamp(2rem,4.6vw,3.1rem),13vw/var(--z))}h2{font-size:min(clamp(1.5rem,3vw,2.1rem),10vw/var(--z))}a[href^=mailto]{font-size:min(1em,6vw/var(--z))}p,li{overflow-wrap:break-word}'), body);
+      + 'h1{font-size:min(clamp(2rem,4.6vw,3.1rem),13vw/var(--z))}h2{font-size:min(clamp(1.5rem,3vw,2.1rem),10vw/var(--z))}a[href^=mailto]{font-size:min(1em,6vw/var(--z))}p,li{overflow-wrap:break-word}.net{margin:2rem 0 0}.w{container-type:inline-size}div.book:hover img{box-shadow:none}h3{font-size:min(1.45rem,9vw/var(--z))}'
+      // on a very narrow screen, or with large text, the picture goes above the words
+      + '@container(max-width:19rem){.book{grid-template-columns:1fr;gap:1rem}.book img{width:8.5rem}.app img{width:6rem}.book b{font-size:min(1.35rem,10.5vw/var(--z))}}'), body);
     sizeCommon();
   } catch { if (t === turn) root.replaceChildren(el('p', '', 'This page did not load. Check your connection and try again.')); }
 }
@@ -540,7 +546,7 @@ async function route() {
   if (b) { await read(b.id, c || size(b)[1], v); if (editNote && now && editNote === v) { sel.clear(); sel.add(v); sheet(true); } editNote = null; if (pendingListen && now) listen(); pendingListen = false; }
   else if (h === 'search') { turn++; show('search'); drawScopes(); scrollTo(0, 0); $('q').focus(); }
   else if (id === 'strongs') { turn++; show('strongs'); if (c) $('sq').value = c.toUpperCase(); lookUp(); scrollTo(0, 0); if (!c) $('sq').focus(); }
-  else if (h === 'condor') { turn++; show(h); $('refT').textContent = 'Books by Condor'; scrollTo(0, 0); }
+  else if (h === 'condor') location.replace('#books'); // the old name of the page
   else if (COMMON[h]) await showCommon(h);
   else if (h === 'notes') { turn++; show('notes'); drawNotes(); scrollTo(0, 0); }
   else { showLib(); if (where) scrollTo(0, 0); }
