@@ -164,7 +164,7 @@ legend{font-weight:700;padding:0 10px 0 0}label{font-size:15px;color:var(--mute)
 <div id="ab-common" hidden></div></main>
 <script src="months.js?v=b92547b9"></script>
 <script src="fullmoon.js?v=c51eaeb7"></script>
-<script src="astro.js?v=ce634471"></script>
+<script src="astro.js?v=ec42f0fe"></script>
 <script src="holidays.js?v=15cff2e2"></script>
 <script src="sundays.js?v=a81e7f41"></script>
 <script src="church.js?v=51cf75c1"></script>
@@ -255,9 +255,9 @@ function setPlace(lat,lon){lat=Math.round(lat*10)/10;lon=Math.round(lon*10)/10;
 const CITY_OK=()=>!!CITIES.gps;
 function typeIt(on){$('gf').hidden=!on;$('gt').setAttribute('aria-expanded',on)}
 async function locate(){$('gp').hidden=false;gsay('Finding your location…');const G=window.Capacitor?.Plugins?.Geolocation,quick={enableHighAccuracy:false,timeout:10000,maximumAge:36e5},exact={enableHighAccuracy:true,timeout:60000,maximumAge:36e5};let why='';
- try{let p;if(G){const a=await G.requestPermissions();if(a.location!='granted'&&a.coarseLocation!='granted'){why='The app isn’t allowed to use your location.';throw 0}
+ try{let p;if(G){const a=await G.requestPermissions({permissions:['coarseLocation']});if(a.coarseLocation!='granted'){why='The app isn’t allowed to use your location.';throw 0}
    // the quick way uses networks nearby; real GPS works without them but takes longer
-   try{p=await G.getCurrentPosition(quick)}catch(e){if(a.location!='granted')throw e;gsay('Looking for GPS. This can take a minute and works best near a window or outdoors…');p=await G.getCurrentPosition(exact)}}
+   try{p=await G.getCurrentPosition(quick)}catch(e){gsay('Looking for GPS. This can take a minute and works best near a window or outdoors…');p=await G.getCurrentPosition(exact)}}
   else p=await new Promise((a,b)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(a,b,quick):b());
   if($('loc').value=='gps')setPlace(p.coords.latitude,p.coords.longitude)}
  catch(e){if($('loc').value!='gps')return;gsay((why||'Your location couldn’t be found. Check that your browser is allowed to use it.')+' You can type it here instead.'+(loc=='gps'?'':' Still showing '+CITIES[loc].n+'.'));typeIt(true)}}
@@ -272,7 +272,7 @@ function widget(){const W=window.Capacitor?.Plugins?.MoonWidget;if(!W||!window.A
  const sd=k=>{const g=cal(k,1);return WD[wd(k)].slice(0,3)+' '+g[2]+' '+MN[g[1]].slice(0,3)};let t=ep(ASTRO.sunset(k0-1,P));
  for(let k=k0;k<k0+n;k++){const u=ep(ASTRO.sunset(k,P));days.push([t,fds(k)]);pct.push(Math.round(ASTRO.lit(k-.5)*1000));for(const f of xf(k))if(f[0]!='rho')feasts.push([t,u,FN[f[0]].replace(/ \(.*/,''),f[2]||0,sd(k-1)]);t=u}
  for(let i=at(k0)-1;i<N&&ST[i]<k0+n;i++){for(const f of[false,true]){const e=nmp(i,f);ph.push([ep((f?FT(i):NM[i])/1440),f?1:0,sd(e.J)+', '+e.h])}}
- W.save({data:JSON.stringify({place:loc=='gps'?'My location':c.n,south:c.lat<0,t0:ep(k0-.5),days,pct,feasts,ph,cres:[]})}).catch(()=>{})}
+ W.save({data:JSON.stringify({place:loc=='gps'?'My location':c.n,south:c.lat<0,t0:ep(k0-.5),days,pct,feasts,ph})}).catch(()=>{})}
 function setCal(v){vw=['g','x','j'].includes(v)?v:'x';for(const b of $('pick').children)b.setAttribute('aria-pressed',b.dataset.c==vw);try{STO().setItem('cclt-cal',vw)}catch(e){}}
 const days=n=>n+(n==1?' day':' days');
 // the same Moon as on the Moon month page: at sunset, or exactly new or full on the days marked so. Hillel II has its own average Moon: f, the part of its month gone by
