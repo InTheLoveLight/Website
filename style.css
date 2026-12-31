@@ -66,5 +66,7 @@ h1.ask{font-size:clamp(2.1rem,5.2vw,3.7rem)}
 .menu p{margin:.3rem 0 0;padding:.6rem .7rem;border-top:1px solid #dcdfe4;font-size:1rem;line-height:1.4}
 .lang{font-size:.92rem}.lang summary{position:relative;min-height:30px;padding:0 .5rem;gap:.4rem}.lang summary::before{content:"";position:absolute;inset:-7px 0}
 .lang summary::after{width:.38rem;height:.38rem;border-width:0 1.5px 1.5px 0}.lang img{width:20px}.menu{width:12.5rem}.menu button{min-height:40px;gap:.5rem}.menu p{font-size:.92rem}
+html[lang=el]{font-weight:400}html[lang=el] :is(h1,h2,.book b,.doors b,.books2 h3){font-family:Gentium,Georgia,serif;font-weight:700}html[lang=el] :is(h1,h2,.book b,.doors b,.books2 h3)[lang=en]{font-family:Cinzel,Gentium,serif;font-weight:600}html[lang=el] .menu a[lang=en]{font-weight:400}
+.menu a{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .7rem;border-radius:.3rem;color:var(--ink)!important;text-decoration:none}.menu a:hover{background:var(--stone)}
 nav{order:2;width:100%}
 @media(min-width:760px){nav{order:0;width:auto;margin-left:auto}.g{grid-template-columns:1.15fr .85fr}.g.r{grid-template-columns:.8fr 1.2fr}dl,ol.q{grid-template-columns:1fr 1fr}}
