@@ -1,6 +1,6 @@
 # Condor: books and apps
 
-The website of Condor. For now it is a test: https://inthelovelight.github.io/Website/
+The website of Condor. For now it is a test: https://inthelovelight.org/
 
 - The pages are the `.html` files; `style.css` and `site.js` belong to all of them.
 - `app/` is the web version of *The Complete Greek Orthodox Church Services* (Ἀκολουθίες By Condor). Do not edit it here: it is made from the app's own project.
