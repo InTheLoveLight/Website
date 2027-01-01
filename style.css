@@ -69,6 +69,7 @@ h1.ask{font-size:clamp(2.1rem,5.2vw,3.7rem)}
 html[lang=el]{font-weight:400}html[lang=el] :is(h1,h2,.book b,.doors b,.books2 h3){font-family:Gentium,Georgia,serif;font-weight:700}html[lang=el] :is(h1,h2,.book b,.doors b,.books2 h3)[lang=en]{font-family:Cinzel,Gentium,serif;font-weight:600}html[lang=el] .menu a[lang=en]{font-weight:400}
 .menu a{display:flex;align-items:center;gap:.5rem;min-height:40px;padding:0 .7rem;border-radius:.3rem;color:var(--ink)!important;text-decoration:none}.menu a:hover{background:var(--stone)}
 nav{order:2;width:100%}
+@media(max-width:480px){html[lang^=el] header nav{justify-content:space-between;gap:0 .5rem;font-size:clamp(14.5px,4.5vw,18.88px)}}
 @media(min-width:760px){nav{order:0;width:auto;margin-left:auto}.g{grid-template-columns:1.15fr .85fr}.g.r{grid-template-columns:.8fr 1.2fr}dl,ol.q{grid-template-columns:1fr 1fr}}
 
 .ver{line-height:1.6}
